@@ -1,0 +1,18 @@
+# JavaScript
+node_modules/
+dist/
+.npm-cache/
+# Tauri / Rust
+src-tauri/target/
+# Local application data and secrets
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+backups/
+exports/
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
