@@ -19,15 +19,15 @@ The Version 1 foundation is in place: a React/Tauri application shell, terminal-
 
 Read the documents in order:
 
-1. [Vision](docs/01_VISION.md)
-2. [Version 1 product requirements](docs/02_PRD.md)
-3. [Architecture](docs/03_ARCHITECTURE.md)
-4. [Database design](docs/04_DATABASE.md)
-5. [Design system](docs/05_DESIGN_SYSTEM.md)
-6. [UI guidelines](docs/06_UI_GUIDELINES.md)
-7. [Roadmap](docs/07_ROADMAP.md)
-8. [Future AI](docs/08_AI.md)
-9. [Knowledge graph](docs/09_KNOWLEDGE_GRAPH.md)
+1. [Vision](01_VISION.md)
+2. [Version 1 product requirements](02_PRD.md)
+3. [Architecture](03_ARCHITECTURE.md)
+4. [Database design](04_DATABASE.md)
+5. [Design system](05_DESIGN_SYSTEM.md)
+6. [UI guidelines](06_UI_GUIDELINES.md)
+7. [Roadmap](07_ROADMAP.md)
+8. [Future AI](08_AI.md)
+9. [Knowledge graph](09_KNOWLEDGE_GRAPH.md)
 
 ## Product principle
 
