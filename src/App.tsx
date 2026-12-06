@@ -1,92 +1,821 @@
-import { ChangeEvent, FormEvent, useMemo, useRef, useState } from "react";
-
-type Page = "home" | "login" | "signup" | "workspace";
-type Workspace = "Dashboard" | "Screenplay" | "Story" | "Characters" | "Story Bible" | "Timeline" | "Director Notes" | "Exports" | "Settings";
-type BlockType = "scene" | "action" | "character" | "dialogue" | "parenthetical" | "transition";
-type Block = { id: string; type: BlockType; text: string };
-type Scene = { id: string; title: string; blocks: Block[]; notes: DirectorNote };
-type DirectorNote = { tone: string; pacing: string; direction: string; camera: string; lighting: string; music: string; production: string };
-type Character = { id: string; name: string; role: string; traits: string; backstory: string; goals: string; fears: string; arc: string; speech: string; relationships: string; motifs: string; notes: string; archived: boolean };
-type BibleEntry = { id: string; category: "Plot" | "World" | "Theme" | "Symbolism" | "Research" | "General"; title: string; body: string; tags: string; sceneLinks: string };
-type TimelineEvent = { id: string; order: number; label: string; storyTime: string; sceneLinks: string; detail: string };
-type Profile = { id: string; name: string; email: string; password: string; createdAt: string; needsPasswordSetup?: boolean };
-type Project = { id: string; profileId: string; title: string; author: string; genre: string; logline: string; updatedAt: string; scenes: Scene[]; story: string; characters: Character[]; bible: BibleEntry[]; timeline: TimelineEvent[] };
-type Store = { version: 2; profiles: Profile[]; projects: Project[]; settings: { font: string; fontSize: number; highContrast: boolean } };
-
-const storageKey = "scriptit.workspace.v2";
-const legacyKey = "scriptit.workspace.v1";
-const uid = () => crypto.randomUUID();
-const stamp = () => new Date().toISOString();
-const workspaces: Workspace[] = ["Dashboard", "Screenplay", "Story", "Characters", "Story Bible", "Timeline", "Director Notes", "Exports", "Settings"];
-const blockLabels: Record<BlockType, string> = { scene: "Scene heading", action: "Action", character: "Character", dialogue: "Dialogue", parenthetical: "Parenthetical", transition: "Transition" };
-const blankNote = (): DirectorNote => ({ tone: "", pacing: "", direction: "", camera: "", lighting: "", music: "", production: "" });
-const blankScene = (title = "INT. NEW SCENE - DAY"): Scene => ({ id: uid(), title, notes: blankNote(), blocks: [{ id: uid(), type: "scene", text: title }, { id: uid(), type: "action", text: "Begin writing the action." }] });
-const sampleStore = (): Store => { const profile: Profile = { id: uid(), name: "Writer", email: "writer@scriptit.local", password: "", needsPasswordSetup: true, createdAt: stamp() }; const scene = blankScene("EXT. THE EMPTY ROAD - NIGHT"); scene.blocks = [{ id: uid(), type: "scene", text: "EXT. THE EMPTY ROAD - NIGHT" }, { id: uid(), type: "action", text: "Rain needles the pavement. A lone streetlight blinks above a broken watch." }, { id: uid(), type: "character", text: "ARJUN" }, { id: uid(), type: "parenthetical", text: "(quietly)" }, { id: uid(), type: "dialogue", text: "Time never waits for anyone." }]; return { version: 2, profiles: [profile], projects: [{ id: uid(), profileId: profile.id, title: "The Last Signal", author: "", genre: "Drama", logline: "A broken watch pulls Arjun toward a night he cannot outrun.", updatedAt: stamp(), scenes: [scene], story: "A story about memory, time, and the courage to return.", characters: [], bible: [], timeline: [] }], settings: { font: "Courier Prime", fontSize: 17, highContrast: false } }; };
-const loadStore = (): Store => { try { const saved = localStorage.getItem(storageKey); if (saved) return JSON.parse(saved) as Store; const legacy = localStorage.getItem(legacyKey); if (!legacy) return sampleStore(); const old = JSON.parse(legacy); return { version: 2, profiles: (old.profiles ?? []).map((p: { id: string; name: string; email: string }) => ({ ...p, password: "", needsPasswordSetup: true, createdAt: stamp() })), projects: (old.projects ?? []).map((p: Project) => ({ ...p, timeline: p.timeline ?? [] })), settings: old.settings ?? { font: "Courier Prime", fontSize: 17, highContrast: false } }; } catch { return sampleStore(); } };
-const screenplayText = (project: Project) => project.scenes.map((scene, index) => `${index + 1}. ${scene.title}\n\n${scene.blocks.map(block => block.text).join("\n\n")}`).join("\n\n\n");
-const safeName = (value: string) => value.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "scriptit-project";
-const download = (name: string, content: string, type: string) => { const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 500); };
+import {
+  ArrowDown,
+  ArrowUp,
+  Command,
+  Copy,
+  HelpCircle,
+  PanelLeft,
+  PanelRight,
+  Plus,
+  Redo2,
+  Search,
+  Trash2,
+  Undo2,
+} from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  CommandItem,
+  CommandPalette,
+  ShortcutSheet,
+  WORKSPACE_MODES,
+  WORKSPACE_TABS,
+} from "./components/CommandPalette";
+import { ProvenanceBadge } from "./components/ProvenanceBadge";
+import { ScreenplayEditor } from "./editor/ScreenplayEditor";
+import { downloadBlob } from "./export/archive";
+import { blankScene, createEmptyProject } from "./model/defaults";
+import { getSceneSummary, getTotalScriptStats } from "./model/derived";
+import { stamp, uid } from "./model/ids";
+import { lintProject } from "./model/lint";
+import {
+  MigrationReport,
+  Project,
+  WorkspaceMode,
+  WorkspaceTab,
+} from "./model/types";
+import {
+  createFreshWorkspace,
+  loadWorkspace,
+  saveWorkspace,
+  WorkspaceState,
+} from "./storage/storage";
+import { CharactersWorkspace } from "./workspaces/CharactersWorkspace";
+import { DirectionDrawer } from "./workspaces/DirectionDrawer";
+import { LocationsPropsWorkspace } from "./workspaces/LocationsPropsWorkspace";
+import {
+  DashboardWorkspace,
+  ExportsWorkspace,
+  ReadinessWorkspace,
+  SearchWorkspace,
+  SettingsWorkspace,
+} from "./workspaces/ReadinessSearchExports";
+import {
+  ContinuityWorkspace,
+  StoryBibleWorkspace,
+  StoryWorkspace,
+  TimelineWorkspace,
+} from "./workspaces/StoryBibleTimelineWorkspace";
 
 export function App() {
-  const [store, setStore] = useState<Store>(loadStore);
-  const [page, setPage] = useState<Page>("home");
-  const [activeProfileId, setActiveProfileId] = useState<string | null>(null);
-  const [projectId, setProjectId] = useState<string | null>(null);
-  const [workspace, setWorkspace] = useState<Workspace>("Dashboard");
-  const [previous, setPrevious] = useState<Workspace[]>([]);
-  const [sceneId, setSceneId] = useState<string | null>(null);
-  const [isDirty, setDirty] = useState(false);
-  const [message, setMessage] = useState("");
-  const [logoPulse, setLogoPulse] = useState(false);
-  const restoreInput = useRef<HTMLInputElement>(null);
-  const profile = store.profiles.find(item => item.id === activeProfileId) ?? null;
-  const projects = store.projects.filter(item => item.profileId === activeProfileId);
-  const project = projects.find(item => item.id === projectId) ?? projects[0] ?? null;
-  const scene = project?.scenes.find(item => item.id === sceneId) ?? project?.scenes[0] ?? null;
+  const [workspace, setWorkspace] = useState<WorkspaceState>(createFreshWorkspace);
+  const [loaded, setLoaded] = useState(false);
+  const [tab, setTab] = useState<WorkspaceTab>("Screenplay");
+  const [mode, setMode] = useState<WorkspaceMode>("Direct");
+  const [selectedSceneUid, setSelectedSceneUid] = useState<string | null>(null);
+  const [selectedShotUid, setSelectedShotUid] = useState<string | null>(null);
+  const [leftOpen, setLeftOpen] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(true);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+  const [corruptRaw, setCorruptRaw] = useState<string | null>(null);
+  const [migrationReport, setMigrationReport] = useState<MigrationReport | null>(null);
 
-  const persist = (next: Store, text = "Saved locally.") => { localStorage.setItem(storageKey, JSON.stringify(next)); setStore(next); setDirty(false); setMessage(text); };
-  const changeStore = (update: (current: Store) => Store) => { setStore(current => update(current)); setDirty(true); };
-  const save = () => persist(store, "Saved locally. Your changes are stored on this device.");
-  const enterProfile = (profileId: string) => { const firstProject = store.projects.find(item => item.profileId === profileId) ?? null; setActiveProfileId(profileId); setProjectId(firstProject?.id ?? null); setSceneId(firstProject?.scenes[0]?.id ?? null); setWorkspace("Dashboard"); setPrevious([]); setPage("workspace"); setDirty(false); };
-  const navigate = (next: Workspace) => { if (next !== workspace) setPrevious(history => [...history, workspace]); setWorkspace(next); };
-  const goBack = () => { const previousPage = previous[previous.length - 1]; if (!previousPage) return; setPrevious(history => history.slice(0, -1)); setWorkspace(previousPage); };
-  const home = () => { setLogoPulse(true); window.setTimeout(() => setLogoPulse(false), 350); setPage("home"); setActiveProfileId(null); setProjectId(null); setDirty(false); };
-  const changeProject = (update: (item: Project) => Project) => { if (!project) return; changeStore(current => ({ ...current, projects: current.projects.map(item => item.id === project.id ? { ...update(item), updatedAt: stamp() } : item) })); };
-  const createProject = () => { if (!profile) return; const next: Project = { id: uid(), profileId: profile.id, title: "Untitled Project", author: profile.name, genre: "", logline: "", updatedAt: stamp(), scenes: [blankScene()], story: "", characters: [], bible: [], timeline: [] }; changeStore(current => ({ ...current, projects: [...current.projects, next] })); setProjectId(next.id); setSceneId(next.scenes[0].id); navigate("Screenplay"); };
-  const exportCurrentProject = () => { if (!project) return; const portable = { format: "ScriptIt Project Archive v1", exportedAt: stamp(), included: ["project metadata", "screenplay scenes and semantic blocks", "story", "characters", "story bible", "timeline", "director notes"], project }; download(`${safeName(project.title)}.scriptit`, JSON.stringify(portable, null, 2), "application/json"); setMessage("Project archive downloaded. It includes the entire current project, not your other accounts."); };
-  const exportText = () => { if (!project) return; download(`${safeName(project.title)}-screenplay.txt`, screenplayText(project), "text/plain;charset=utf-8"); setMessage("Screenplay text downloaded."); };
-  const exportBackup = () => { const backup = { format: "ScriptIt Local Backup v1", exportedAt: stamp(), included: "all local accounts and their private projects", store }; download(`scriptit-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 2), "application/json"); setMessage("Full local backup downloaded."); };
-  const printScreenplay = () => { if (!project) return; const escape = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); const body = project.scenes.map((s, index) => `<section><h2>${index + 1}. ${escape(s.title)}</h2>${s.blocks.map(b => `<p class="${b.type}">${escape(b.text).replace(/\n/g, "<br>")}</p>`).join("")}</section>`).join(""); const printed = window.open("", "scriptit-screenplay", "width=900,height=800"); if (!printed) { setMessage("Allow pop-ups, then try PDF export again."); return; } printed.document.write(`<!doctype html><html><head><title>${escape(project.title)} screenplay</title><style>body{font-family:'Courier New',monospace;max-width:7.5in;margin:0 auto;padding:.6in;color:#111}.cover{text-align:center;padding:2in 0 1in}h1{font-size:24pt}h2{font-size:12pt;margin-top:34px}.scene,.transition{font-weight:bold;text-transform:uppercase}.character{text-align:center;margin-left:28%;font-weight:bold}.dialogue,.parenthetical{margin-left:20%;width:60%}.parenthetical{font-style:italic}p{white-space:pre-wrap;line-height:1.45;margin:0 0 10px}@media print{body{padding:0}.cover{page-break-after:always}}</style></head><body><div class="cover"><h1>${escape(project.title)}</h1><p>${escape(project.author || profile?.name || "")}</p></div>${body}<script>window.onload=()=>window.print()<\/script></body></html>`); printed.document.close(); setMessage("Screenplay print view opened. Select ‘Save as PDF’ to create the PDF."); };
-  const restore = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const data = JSON.parse(String(reader.result)); const incoming = data.store ?? data; if (incoming.version !== 2 || !Array.isArray(incoming.profiles) || !Array.isArray(incoming.projects)) throw new Error(); persist(incoming, "Backup restored. Sign in to continue."); home(); } catch { setMessage("This is not a valid ScriptIt local backup."); } }; reader.readAsText(file); event.target.value = ""; };
+  const undoStack = useRef<Project[]>([]);
+  const redoStack = useRef<Project[]>([]);
+  const saveTimer = useRef<number | null>(null);
 
-  return <div className={`app-root ${store.settings.highContrast ? "high-contrast" : ""}`} style={{ "--script-font": store.settings.font, "--script-size": `${store.settings.fontSize}px` } as React.CSSProperties}>
-    {page === "home" && <Home profiles={store.profiles} home={home} pulse={logoPulse} login={() => setPage("login")} signup={() => setPage("signup")} />}
-    {page === "login" && <Login profiles={store.profiles} back={() => setPage("home")} onLogin={(account, password) => { if (account.needsPasswordSetup) { if (password.length < 4) { setMessage("Set a password with at least 4 characters."); return; } const next = { ...store, profiles: store.profiles.map(item => item.id === account.id ? { ...item, password, needsPasswordSetup: false } : item) }; persist(next, "Password set for this existing local profile."); enterProfile(account.id); return; } if (account.password !== password) { setMessage("That password is not correct."); return; } enterProfile(account.id); }} />}
-    {page === "signup" && <Signup back={() => setPage("home")} onSignup={(name, email, password) => { if (store.profiles.some(item => item.email.toLowerCase() === email.toLowerCase())) { setMessage("An account already uses that email. Please sign in instead."); return; } const account: Profile = { id: uid(), name, email, password, createdAt: stamp() }; const next = { ...store, profiles: [...store.profiles, account] }; persist(next, "Local account created."); enterProfile(account.id); }} />}
-    {page === "workspace" && profile && <WorkspaceApp profile={profile} projects={projects} project={project} scene={scene} workspace={workspace} dirty={isDirty} previous={previous} navigate={navigate} goBack={goBack} home={home} save={save} setProject={(id: string) => { const next = projects.find(item => item.id === id) ?? null; setProjectId(id); setSceneId(next?.scenes[0]?.id ?? null); }} setSceneId={setSceneId} createProject={createProject} changeProject={changeProject} exportCurrentProject={exportCurrentProject} exportText={exportText} exportBackup={exportBackup} printScreenplay={printScreenplay} restore={() => restoreInput.current?.click()} settings={store.settings} setSettings={(settings: Partial<Store["settings"]>) => changeStore(current => ({ ...current, settings: { ...current.settings, ...settings } }))} otherProfiles={store.profiles.filter(item => item.id !== profile.id)} signOut={home} />}
-    <input className="hidden" ref={restoreInput} type="file" accept="application/json,.json" onChange={restore} />
-    {message && <div className="notice" role="status">{message}<button onClick={() => setMessage("")}>×</button></div>}
-  </div>;
+  useEffect(() => {
+    loadWorkspace().then((res) => {
+      setWorkspace(res.state);
+      setSelectedSceneUid(res.state.projects[0]?.scenes[0]?.uid ?? null);
+      if (res.corruptRaw) setCorruptRaw(res.corruptRaw);
+      if (res.migrationReport) setMigrationReport(res.migrationReport);
+      if (res.error) setSaveError(res.error);
+      if (res.state.lastSavedAt) setSaveStatus("saved");
+      setLoaded(true);
+    });
+  }, []);
+
+  const scheduleAutosave = useCallback((next: WorkspaceState) => {
+    setSaveStatus("saving");
+    setSaveError(null);
+    if (saveTimer.current) window.clearTimeout(saveTimer.current);
+    saveTimer.current = window.setTimeout(async () => {
+      const res = await saveWorkspace(next);
+      if (res.ok) {
+        setSaveStatus("saved");
+        setWorkspace((cur) => ({ ...cur, lastSavedAt: res.savedAt ?? cur.lastSavedAt }));
+      } else {
+        setSaveStatus("error");
+        setSaveError(res.error ?? "Autosave failed");
+      }
+    }, 350);
+  }, []);
+
+  const project =
+    workspace.projects.find((p) => p.uid === workspace.activeProjectId) ??
+    workspace.projects[0] ??
+    null;
+
+  const scene =
+    project?.scenes.find((s) => s.uid === selectedSceneUid) ?? project?.scenes[0] ?? null;
+
+  const updateProject = useCallback(
+    (updater: (p: Project) => Project, opLabel?: string) => {
+      setWorkspace((cur) => {
+        const target =
+          cur.projects.find((p) => p.uid === cur.activeProjectId) ?? cur.projects[0];
+        if (!target) return cur;
+        undoStack.current = [...undoStack.current.slice(-49), target];
+        redoStack.current = [];
+        const updated = updater(target);
+        const stamped: Project = {
+          ...updated,
+          updatedAt: stamp(),
+          opLog: opLabel
+            ? [
+                ...updated.opLog.slice(-199),
+                {
+                  uid: uid(),
+                  at: stamp(),
+                  by: cur.profile.name,
+                  op: opLabel,
+                  targetUid: updated.uid,
+                  summary: opLabel,
+                },
+              ]
+            : updated.opLog,
+        };
+        const next: WorkspaceState = {
+          ...cur,
+          projects: cur.projects.map((p) => (p.uid === target.uid ? stamped : p)),
+        };
+        scheduleAutosave(next);
+        return next;
+      });
+    },
+    [scheduleAutosave]
+  );
+
+  const undo = useCallback(() => {
+    if (!project || undoStack.current.length === 0) return;
+    const prev = undoStack.current.pop()!;
+    redoStack.current.push(project);
+    setWorkspace((cur) => {
+      const next = {
+        ...cur,
+        projects: cur.projects.map((p) => (p.uid === project.uid ? prev : p)),
+      };
+      scheduleAutosave(next);
+      return next;
+    });
+    setNotice("Undid last change.");
+  }, [project, scheduleAutosave]);
+
+  const redo = useCallback(() => {
+    if (!project || redoStack.current.length === 0) return;
+    const nxt = redoStack.current.pop()!;
+    undoStack.current.push(project);
+    setWorkspace((cur) => {
+      const next = {
+        ...cur,
+        projects: cur.projects.map((p) => (p.uid === project.uid ? nxt : p)),
+      };
+      scheduleAutosave(next);
+      return next;
+    });
+    setNotice("Redid change.");
+  }, [project, scheduleAutosave]);
+
+  // Global keyboard shortcuts (Ctrl+P, Ctrl+/, Ctrl+F, Ctrl+Z/Y, F11)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      } else if ((e.ctrlKey || e.metaKey) && e.key === "/") {
+        e.preventDefault();
+        setShortcutsOpen((v) => !v);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        setTab("Search");
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+        if ((e.target as HTMLElement)?.tagName !== "TEXTAREA" && (e.target as HTMLElement)?.tagName !== "INPUT") {
+          e.preventDefault();
+          undo();
+        }
+      } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey))) {
+        if ((e.target as HTMLElement)?.tagName !== "TEXTAREA" && (e.target as HTMLElement)?.tagName !== "INPUT") {
+          e.preventDefault();
+          redo();
+        }
+      } else if (e.key === "F11") {
+        e.preventDefault();
+        setWorkspace((cur) => {
+          const next = { ...cur, settings: { ...cur.settings, focusMode: !cur.settings.focusMode } };
+          scheduleAutosave(next);
+          return next;
+        });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [undo, redo, scheduleAutosave]);
+
+  const stats = useMemo(
+    () => (project ? getTotalScriptStats(project) : { totalWords: 0, totalPages: 1, totalScenes: 0, totalShots: 0 }),
+    [project]
+  );
+  const findingsCount = useMemo(() => (project ? lintProject(project).length : 0), [project]);
+
+  const commands: CommandItem[] = useMemo(
+    () => [
+      ...WORKSPACE_TABS.map((t) => ({
+        id: `tab-${t}`,
+        label: `Go to ${t}`,
+        hint: "Workspace",
+        action: () => setTab(t),
+      })),
+      {
+        id: "new-scene",
+        label: "Add New Scene",
+        hint: "Screenplay",
+        action: () => {
+          if (!project) return;
+          const sc = blankScene(project.scenes, "INT. NEW LOCATION - DAY", workspace.profile.name);
+          updateProject((p) => ({ ...p, scenes: [...p.scenes, sc] }), "Add scene");
+          setSelectedSceneUid(sc.uid);
+          setTab("Screenplay");
+        },
+      },
+      {
+        id: "new-project",
+        label: "Create New Project",
+        hint: "Project",
+        action: () => {
+          const np = createEmptyProject("Untitled Project", workspace.profile.name);
+          setWorkspace((cur) => {
+            const next = { ...cur, projects: [...cur.projects, np], activeProjectId: np.uid };
+            scheduleAutosave(next);
+            return next;
+          });
+          setSelectedSceneUid(np.scenes[0].uid);
+          setTab("Dashboard");
+        },
+      },
+      {
+        id: "toggle-theme",
+        label: `Switch to ${workspace.settings.theme === "dark" ? "Light" : "Dark"} Theme`,
+        hint: "Appearance",
+        action: () =>
+          setWorkspace((cur) => {
+            const next = {
+              ...cur,
+              settings: {
+                ...cur.settings,
+                theme: cur.settings.theme === "dark" ? ("light" as const) : ("dark" as const),
+              },
+            };
+            scheduleAutosave(next);
+            return next;
+          }),
+      },
+    ],
+    [project, workspace.profile.name, workspace.settings.theme, updateProject, scheduleAutosave]
+  );
+
+  if (!loaded || !project) {
+    return <div style={{ padding: 24 }}>Loading ScriptIt workspace…</div>;
+  }
+
+  const showLeft = leftOpen && !workspace.settings.focusMode;
+  const showRight =
+    drawerOpen &&
+    !workspace.settings.focusMode &&
+    scene !== null &&
+    (mode === "Direct" || tab === "Screenplay");
+
+  const savedTimeLabel = workspace.lastSavedAt
+    ? new Date(workspace.lastSavedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    : "—";
+
+  return (
+    <div
+      className={`studio-shell ${workspace.settings.darkPage ? "dark-page" : ""} ${
+        workspace.settings.highContrast ? "high-contrast" : ""
+      } ${workspace.settings.reducedMotion ? "reduced-motion" : ""}`}
+      data-theme={workspace.settings.theme}
+      style={
+        {
+          "--script-font": workspace.settings.font,
+          "--script-size": `${workspace.settings.fontSize}px`,
+        } as React.CSSProperties
+      }
+    >
+      {/* Top Bar */}
+      <header className="topbar">
+        <div className="topbar-left">
+          <button
+            className="btn btn-ghost"
+            title="Toggle left navigator"
+            onClick={() => setLeftOpen((v) => !v)}
+          >
+            <PanelLeft size={15} />
+          </button>
+          <span className="brand-mark">&gt;_ SCRIPTIT</span>
+          <select
+            aria-label="Active project"
+            className="project-select"
+            value={project.uid}
+            onChange={(e) => {
+              const nextId = e.target.value;
+              const nextProj = workspace.projects.find((p) => p.uid === nextId);
+              setWorkspace((cur) => ({ ...cur, activeProjectId: nextId }));
+              setSelectedSceneUid(nextProj?.scenes[0]?.uid ?? null);
+            }}
+          >
+            {workspace.projects.map((p) => (
+              <option key={p.uid} value={p.uid}>
+                {p.title}
+              </option>
+            ))}
+          </select>
+          <button
+            className="btn"
+            title="New project"
+            onClick={() => {
+              const np = createEmptyProject("Untitled Project", workspace.profile.name);
+              setWorkspace((cur) => {
+                const next = { ...cur, projects: [...cur.projects, np], activeProjectId: np.uid };
+                scheduleAutosave(next);
+                return next;
+              });
+              setSelectedSceneUid(np.scenes[0].uid);
+              setTab("Dashboard");
+            }}
+          >
+            <Plus size={13} /> New
+          </button>
+        </div>
+
+        <div className="topbar-center">
+          <div className="mode-pills" role="group" aria-label="Workspace mode">
+            {WORKSPACE_MODES.map((m) => (
+              <button
+                key={m}
+                className={`mode-pill ${mode === m ? "active" : ""}`}
+                onClick={() => {
+                  setMode(m);
+                  if (m === "Write") {
+                    setTab("Screenplay");
+                    setDrawerOpen(false);
+                  } else if (m === "Direct") {
+                    setTab("Screenplay");
+                    setDrawerOpen(true);
+                  } else if (m === "Review") {
+                    setTab("Readiness");
+                    setDrawerOpen(false);
+                  }
+                }}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="topbar-right">
+          <button className="btn btn-ghost" title="Undo (Ctrl+Z)" onClick={undo}>
+            <Undo2 size={14} />
+          </button>
+          <button className="btn btn-ghost" title="Redo (Ctrl+Y)" onClick={redo}>
+            <Redo2 size={14} />
+          </button>
+          <button className="btn btn-ghost" title="Search (Ctrl+F)" onClick={() => setTab("Search")}>
+            <Search size={14} />
+          </button>
+          <button
+            className="btn btn-ghost"
+            title="Command Palette (Ctrl+P)"
+            onClick={() => setPaletteOpen(true)}
+          >
+            <Command size={14} />
+          </button>
+          <button
+            className="btn btn-ghost"
+            title="Keyboard Shortcuts (Ctrl+/)"
+            onClick={() => setShortcutsOpen(true)}
+          >
+            <HelpCircle size={14} />
+          </button>
+          <button
+            className="btn"
+            title="Toggle Direction Drawer"
+            onClick={() => setDrawerOpen((v) => !v)}
+          >
+            <PanelRight size={14} /> Direction
+          </button>
+        </div>
+      </header>
+
+      {/* 3-Pane Body */}
+      <div
+        className={`studio-body ${!showLeft ? "no-left" : ""} ${!showRight ? "no-right" : ""}`}
+      >
+        {showLeft && (
+          <aside className="left-pane" aria-label="Workspace Navigator">
+            <nav className="nav-tabs">
+              {WORKSPACE_TABS.map((t) => (
+                <button
+                  key={t}
+                  className={`nav-tab ${tab === t ? "active" : ""}`}
+                  onClick={() => setTab(t)}
+                >
+                  <span>{t}</span>
+                  {t === "Readiness" && findingsCount > 0 && (
+                    <span className="mono" style={{ fontSize: 10, color: "var(--warning)" }}>
+                      {findingsCount}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </nav>
+
+            <div className="scene-outline">
+              <div className="outline-header">
+                <span>Scenes ({project.scenes.length})</span>
+                <button
+                  className="btn"
+                  style={{ padding: "2px 6px", fontSize: 11 }}
+                  onClick={() => {
+                    const sc = blankScene(
+                      project.scenes,
+                      "INT. NEW LOCATION - DAY",
+                      workspace.profile.name
+                    );
+                    updateProject((p) => ({ ...p, scenes: [...p.scenes, sc] }), "Add scene");
+                    setSelectedSceneUid(sc.uid);
+                    setTab("Screenplay");
+                  }}
+                >
+                  + Scene
+                </button>
+              </div>
+
+              {project.scenes.map((sc, idx) => {
+                const sum = getSceneSummary(project, sc);
+                return (
+                  <div
+                    key={sc.uid}
+                    className={`scene-item ${scene?.uid === sc.uid ? "active" : ""}`}
+                    onClick={() => {
+                      setSelectedSceneUid(sc.uid);
+                      setTab("Screenplay");
+                    }}
+                  >
+                    <div className="scene-item-top">
+                      <span className="mono" style={{ fontSize: 11, color: "var(--accent)" }}>
+                        {sc.pipelineId}
+                      </span>
+                      <div style={{ display: "flex", gap: 2 }} onClick={(e) => e.stopPropagation()}>
+                        <button
+                          className="icon-btn"
+                          title="Move scene up"
+                          disabled={idx === 0}
+                          onClick={() =>
+                            updateProject((p) => {
+                              const arr = [...p.scenes];
+                              const [item] = arr.splice(idx, 1);
+                              arr.splice(idx - 1, 0, item);
+                              return {
+                                ...p,
+                                scenes: arr.map((s, i) => ({
+                                  ...s,
+                                  order: i + 1,
+                                  numberDisplay: s.numberLocked ? s.numberDisplay : String(i + 1),
+                                })),
+                              };
+                            }, "Move scene up")
+                          }
+                        >
+                          <ArrowUp size={11} />
+                        </button>
+                        <button
+                          className="icon-btn"
+                          title="Move scene down"
+                          disabled={idx === project.scenes.length - 1}
+                          onClick={() =>
+                            updateProject((p) => {
+                              const arr = [...p.scenes];
+                              const [item] = arr.splice(idx, 1);
+                              arr.splice(idx + 1, 0, item);
+                              return {
+                                ...p,
+                                scenes: arr.map((s, i) => ({
+                                  ...s,
+                                  order: i + 1,
+                                  numberDisplay: s.numberLocked ? s.numberDisplay : String(i + 1),
+                                })),
+                              };
+                            }, "Move scene down")
+                          }
+                        >
+                          <ArrowDown size={11} />
+                        </button>
+                        <button
+                          className="icon-btn"
+                          title="Duplicate scene"
+                          onClick={() => {
+                            const dup = blankScene(
+                              project.scenes,
+                              sc.heading.raw,
+                              workspace.profile.name
+                            );
+                            dup.elements = sc.elements.map((el) => ({ ...el, uid: uid() }));
+                            updateProject(
+                              (p) => ({ ...p, scenes: [...p.scenes, dup] }),
+                              "Duplicate scene"
+                            );
+                          }}
+                        >
+                          <Copy size={11} />
+                        </button>
+                        <button
+                          className="icon-btn"
+                          title="Delete scene"
+                          disabled={project.scenes.length <= 1}
+                          onClick={() => {
+                            updateProject(
+                              (p) => ({
+                                ...p,
+                                scenes: p.scenes.filter((s) => s.uid !== sc.uid),
+                              }),
+                              "Delete scene"
+                            );
+                            if (selectedSceneUid === sc.uid) {
+                              setSelectedSceneUid(project.scenes[0]?.uid ?? null);
+                            }
+                          }}
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                      </div>
+                    </div>
+                    <div style={{ fontSize: 12, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {sc.heading.raw}
+                    </div>
+                    <div className="scene-item-sub">
+                      <span>{sum.estimatedEighths}/8 pp</span>
+                      <span>{sum.shotCount} shots</span>
+                      <span>{sc.status}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </aside>
+        )}
+
+        <main className="centre-pane">
+          {corruptRaw && (
+            <div className="card" style={{ borderColor: "var(--error)" }}>
+              <strong>Recovery Notice:</strong> Corrupted workspace data was quarantined instead of
+              being overwritten.
+              <div style={{ marginTop: 8 }}>
+                <button
+                  className="btn"
+                  onClick={() =>
+                    downloadBlob("scriptit-quarantined-raw.json", corruptRaw, "application/json")
+                  }
+                >
+                  Download Quarantined Raw Data
+                </button>
+                <button
+                  className="btn btn-ghost"
+                  style={{ marginLeft: 8 }}
+                  onClick={() => setCorruptRaw(null)}
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
+
+          {tab === "Screenplay" && scene && (
+            <ScreenplayEditor
+              project={project}
+              scene={scene}
+              authorName={workspace.profile.name}
+              darkPage={workspace.settings.darkPage}
+              onToggleDarkPage={() =>
+                setWorkspace((cur) => {
+                  const next = {
+                    ...cur,
+                    settings: { ...cur.settings, darkPage: !cur.settings.darkPage },
+                  };
+                  scheduleAutosave(next);
+                  return next;
+                })
+              }
+              onUpdateProject={updateProject}
+              onSelectShot={(shotUid) => {
+                setSelectedShotUid(shotUid);
+                setDrawerOpen(true);
+              }}
+            />
+          )}
+
+          {tab === "Dashboard" && (
+            <DashboardWorkspace
+              project={project}
+              profile={workspace.profile}
+              onUpdateProject={updateProject}
+              onNavigate={setTab}
+            />
+          )}
+
+          {tab === "Story" && (
+            <StoryWorkspace project={project} onUpdateProject={updateProject} />
+          )}
+
+          {tab === "Characters" && (
+            <CharactersWorkspace
+              project={project}
+              authorName={workspace.profile.name}
+              onUpdateProject={updateProject}
+            />
+          )}
+
+          {tab === "Locations & Props" && (
+            <LocationsPropsWorkspace
+              project={project}
+              authorName={workspace.profile.name}
+              onUpdateProject={updateProject}
+            />
+          )}
+
+          {tab === "Story Bible" && (
+            <StoryBibleWorkspace project={project} onUpdateProject={updateProject} />
+          )}
+
+          {tab === "Timeline" && (
+            <TimelineWorkspace project={project} onUpdateProject={updateProject} />
+          )}
+
+          {tab === "Continuity" && <ContinuityWorkspace project={project} />}
+
+          {tab === "Search" && (
+            <SearchWorkspace
+              project={project}
+              onUpdateProject={updateProject}
+              onJumpToScene={(sUid, shUid) => {
+                setSelectedSceneUid(sUid);
+                if (shUid) {
+                  setSelectedShotUid(shUid);
+                  setDrawerOpen(true);
+                }
+                setTab("Screenplay");
+              }}
+            />
+          )}
+
+          {tab === "Readiness" && (
+            <ReadinessWorkspace
+              project={project}
+              profile={workspace.profile}
+              onUpdateProject={updateProject}
+              onJump={(targetTab, sUid, shUid) => {
+                if (sUid) setSelectedSceneUid(sUid);
+                if (shUid) {
+                  setSelectedShotUid(shUid);
+                  setDrawerOpen(true);
+                }
+                setTab(targetTab);
+              }}
+            />
+          )}
+
+          {tab === "Exports" && (
+            <ExportsWorkspace
+              project={project}
+              profile={workspace.profile}
+              onImportProject={(imported, msg) => {
+                setWorkspace((cur) => {
+                  const next = {
+                    ...cur,
+                    projects: [...cur.projects, imported],
+                    activeProjectId: imported.uid,
+                  };
+                  scheduleAutosave(next);
+                  return next;
+                });
+                setSelectedSceneUid(imported.scenes[0]?.uid ?? null);
+                setTab("Screenplay");
+                setNotice(msg);
+              }}
+              onNotice={setNotice}
+            />
+          )}
+
+          {tab === "Settings" && (
+            <SettingsWorkspace
+              profile={workspace.profile}
+              settings={workspace.settings}
+              onUpdateProfile={(patch) =>
+                setWorkspace((cur) => {
+                  const next = {
+                    ...cur,
+                    profile: { ...cur.profile, ...patch, updatedAt: stamp() },
+                  };
+                  scheduleAutosave(next);
+                  return next;
+                })
+              }
+              onUpdateSettings={(patch) =>
+                setWorkspace((cur) => {
+                  const next = { ...cur, settings: { ...cur.settings, ...patch } };
+                  scheduleAutosave(next);
+                  return next;
+                })
+              }
+            />
+          )}
+        </main>
+
+        {showRight && scene && (
+          <DirectionDrawer
+            project={project}
+            scene={scene}
+            authorName={workspace.profile.name}
+            selectedShotUid={selectedShotUid}
+            onSelectShot={setSelectedShotUid}
+            onUpdateProject={updateProject}
+            onClose={() => setDrawerOpen(false)}
+          />
+        )}
+      </div>
+
+      {/* Status Bar (UI.md §6) */}
+      <footer className="statusbar">
+        <div className="statusbar-group">
+          {saveStatus === "error" ? (
+            <ProvenanceBadge status="missing" label={saveError ?? "Save failed"} />
+          ) : saveStatus === "saving" ? (
+            <span>Saving locally…</span>
+          ) : (
+            <span style={{ color: "var(--accent)" }}>Saved {savedTimeLabel}</span>
+          )}
+          <span>{stats.totalWords} words</span>
+          <span>~{stats.totalPages} pp (1 pg ≈ 1 min est.)</span>
+          <span>{stats.totalScenes} scenes</span>
+          <span>{stats.totalShots} shots</span>
+        </div>
+        <div className="statusbar-group">
+          <button
+            className="btn btn-ghost"
+            style={{ padding: "1px 6px", fontSize: 11 }}
+            onClick={() => setTab("Readiness")}
+          >
+            Readiness: {findingsCount} finding{findingsCount === 1 ? "" : "s"}
+          </button>
+          {project.g1Approval && (
+            <ProvenanceBadge
+              status={project.g1Approval.stale ? "stale" : "approved"}
+              label={project.g1Approval.stale ? "G1 Stale" : "G1 Approved"}
+            />
+          )}
+        </div>
+      </footer>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        commands={commands}
+      />
+      <ShortcutSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+
+      {migrationReport && (
+        <div className="modal-backdrop" role="dialog" aria-label="Migration report">
+          <div className="modal-card">
+            <h2 style={{ marginTop: 0 }}>Legacy Data Migration Report</h2>
+            <p style={{ color: "var(--muted)" }}>
+              Upgraded from {migrationReport.sourceVersion}. Review any items flagged below:
+            </p>
+            <ul>
+              {migrationReport.items.map((item, i) => (
+                <li key={i} style={{ marginBottom: 6 }}>
+                  <strong>[{item.kind}]</strong> {item.entity}: {item.detail}
+                </li>
+              ))}
+            </ul>
+            <button className="btn btn-accent" onClick={() => setMigrationReport(null)}>
+              Acknowledge
+            </button>
+          </div>
+        </div>
+      )}
+
+      {notice && (
+        <div className="toast" role="status">
+          <span>{notice}</span>
+          <button className="btn btn-ghost" onClick={() => setNotice("")}>
+            ×
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
-
-function Logo({ onClick, pulse = false }: { onClick: () => void; pulse?: boolean }) { return <button className={`brand ${pulse ? "pulse" : ""}`} onClick={onClick} aria-label="Go to ScriptIt home"><span>&gt;_ </span>SCRIPTIT</button>; }
-function Home({ profiles, home, pulse, login, signup }: { profiles: Profile[]; home: () => void; pulse: boolean; login: () => void; signup: () => void }) { return <main className="home"><header><Logo onClick={home} pulse={pulse} /><div><button onClick={login}>Log in</button><button className="accent" onClick={signup}>Create account</button></div></header><section className="hero"><div className="hero-copy"><p className="eyebrow">OFFLINE SCREENWRITING STUDIO</p><h1>Write the next scene.<br /><em>Keep the whole story.</em></h1><p>ScriptIt is a private, local workspace for scripts, characters, story research and production thinking.</p><div className="hero-actions"><button className="accent large" onClick={signup}>Create a local account</button><button onClick={login}>I already have an account</button></div></div><div className="film-art" aria-label="Film camera, screenplay, and storyboard illustration"><div className="camera"><i /><b /></div><div className="pages"><span /><span /><span /></div><div className="storyboard"><i /><i /><i /><i /></div></div></section><section className="account-strip"><div><p className="eyebrow">ON THIS DEVICE</p><h2>Local accounts</h2><p>Each account has its own password and private projects.</p></div><div className="account-list">{profiles.map(account => <button key={account.id} onClick={login}><strong>{account.name}</strong><span>{account.needsPasswordSetup ? "Set password to continue" : account.email}</span></button>)}{profiles.length === 0 && <p>No local accounts yet.</p>}</div></section></main>; }
-function Login({ profiles, back, onLogin }: { profiles: Profile[]; back: () => void; onLogin: (profile: Profile, password: string) => void }) { const [id, setId] = useState(profiles[0]?.id ?? ""); const [password, setPassword] = useState(""); const account = profiles.find(item => item.id === id); return <AuthLayout title={account?.needsPasswordSetup ? "Secure your existing profile" : "Welcome back"} description={account?.needsPasswordSetup ? "This profile came from the earlier ScriptIt build. Choose a password to protect it." : "Sign in to access only your private projects."} back={back}><form onSubmit={event => { event.preventDefault(); if (account) onLogin(account, password); }}><label>Account<select value={id} onChange={e => { setId(e.target.value); setPassword(""); }}>{profiles.map(item => <option key={item.id} value={item.id}>{item.name} · {item.email}</option>)}</select></label><label>{account?.needsPasswordSetup ? "Choose password" : "Password"}<input type="password" minLength={4} value={password} onChange={e => setPassword(e.target.value)} required autoFocus /></label><button className="accent wide" type="submit">{account?.needsPasswordSetup ? "Set password and continue" : "Log in"}</button></form></AuthLayout>; }
-function Signup({ back, onSignup }: { back: () => void; onSignup: (name: string, email: string, password: string) => void }) { const [name, setName] = useState(""); const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); return <AuthLayout title="Create your local account" description="No cloud account. Your projects are stored only on this computer unless you export them." back={back}><form onSubmit={event => { event.preventDefault(); onSignup(name.trim(), email.trim(), password); }}><label>Your name<input value={name} onChange={e => setName(e.target.value)} required autoFocus /></label><label>Email address<input type="email" value={email} onChange={e => setEmail(e.target.value)} required /></label><label>Password<input type="password" minLength={4} value={password} onChange={e => setPassword(e.target.value)} required /></label><button className="accent wide" type="submit">Create account</button></form></AuthLayout>; }
-function AuthLayout({ title, description, back, children }: { title: string; description: string; back: () => void; children: React.ReactNode }) { return <main className="auth"><header><Logo onClick={back} /><button onClick={back}>← Back home</button></header><section><p className="eyebrow">SCRIPTIT LOCAL ACCESS</p><h1>{title}</h1><p>{description}</p>{children}</section></main>; }
-
-type WorkspaceProps = { profile: Profile; projects: Project[]; project: Project | null; scene: Scene | null; workspace: Workspace; dirty: boolean; previous: Workspace[]; navigate: (next: Workspace) => void; goBack: () => void; home: () => void; save: () => void; setProject: (id: string) => void; setSceneId: (id: string) => void; createProject: () => void; changeProject: (update: (item: Project) => Project) => void; exportCurrentProject: () => void; exportText: () => void; exportBackup: () => void; printScreenplay: () => void; restore: () => void; settings: Store["settings"]; setSettings: (settings: Partial<Store["settings"]>) => void; otherProfiles: Profile[]; signOut: () => void };
-function WorkspaceApp(props: WorkspaceProps) { const { profile, projects, project, scene, workspace, navigate, goBack, home, dirty, save } = props; const wordCount = useMemo(() => project ? screenplayText(project).trim().split(/\s+/).filter(Boolean).length : 0, [project]); return <main className="workspace-app"><aside className="sidebar"><Logo onClick={home} /><div className="active-account"><span>WRITING AS</span><strong>{profile.name}</strong><small>{profile.email}</small></div><label className="project-picker">PROJECT<select value={project?.id ?? ""} onChange={e => props.setProject(e.target.value)}>{projects.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label><button className="mini-button" onClick={props.createProject}>+ New private project</button><nav>{workspaces.map(item => <button key={item} className={workspace === item ? "nav-item active" : "nav-item"} onClick={() => navigate(item)}>{item}</button>)}</nav><div className="sidebar-footer"><button onClick={() => navigate("Settings")}>⚙ Account & settings</button><button onClick={props.signOut}>⇥ Log out</button></div></aside><section className="workspace-main"><header className="topbar"><div className="crumbs"><button className="back-button" disabled={!props.previous.length} onClick={goBack} title="Previous section">‹</button><span>{project?.title?.toUpperCase() ?? "NO PROJECT"} / </span><strong>{workspace.toUpperCase()}</strong></div><div className="commands"><span className={dirty ? "unsaved" : "saved"}>{dirty ? "Unsaved changes" : "Saved locally"}</span><button className="accent" onClick={save} disabled={!dirty}>{dirty ? "Save changes" : "Saved"}</button></div></header>{project ? <WorkspaceContent {...props} /> : <NoProject create={props.createProject} />}<footer className="statusbar"><span>{dirty ? "● Changes not saved" : "● Saved locally"}</span><span>{wordCount} screenplay words</span><span>{project?.scenes.length ?? 0} scenes</span><span>Click Save changes when ready</span></footer></section>{project && workspace === "Director Notes" && <DirectorInspector scene={scene} changeProject={props.changeProject} />}</main>; }
-function NoProject({ create }: { create: () => void }) { return <section className="no-project"><h1>No projects yet</h1><p>Create a private project for this account. Other accounts will never see it.</p><button className="accent" onClick={create}>Create project</button></section>; }
-function WorkspaceContent(props: WorkspaceProps) { switch (props.workspace) { case "Dashboard": return <Dashboard project={props.project!} profile={props.profile} changeProject={props.changeProject} navigate={props.navigate} />; case "Screenplay": return <Screenplay project={props.project!} scene={props.scene} setSceneId={props.setSceneId} changeProject={props.changeProject} />; case "Story": return <Story project={props.project!} changeProject={props.changeProject} />; case "Characters": return <Characters project={props.project!} changeProject={props.changeProject} />; case "Story Bible": return <StoryBible project={props.project!} changeProject={props.changeProject} />; case "Timeline": return <Timeline project={props.project!} changeProject={props.changeProject} />; case "Director Notes": return <DirectorNotes project={props.project!} scene={props.scene} setSceneId={props.setSceneId} />; case "Exports": return <Exports {...props} />; case "Settings": return <Settings {...props} />; } }
-function Heading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) { return <div className="module-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{description}</p></div>; }
-function Dashboard({ project, profile, changeProject, navigate }: { project: Project; profile: Profile; changeProject: (fn: (project: Project) => Project) => void; navigate: (workspace: Workspace) => void }) { return <section className="module dashboard"><Heading eyebrow="PRIVATE PROJECT" title={`Hello, ${profile.name}.`} description="Only you can see and edit this project while signed into this local account." /><div className="project-card"><label>Project title<input value={project.title} onChange={e => changeProject(item => ({ ...item, title: e.target.value }))} /></label><label>Author credit<input value={project.author} onChange={e => changeProject(item => ({ ...item, author: e.target.value }))} /></label><label>Genre<input value={project.genre} onChange={e => changeProject(item => ({ ...item, genre: e.target.value }))} /></label><label className="span-two">Logline<textarea value={project.logline} onChange={e => changeProject(item => ({ ...item, logline: e.target.value }))} /></label></div><div className="quick-links"><button onClick={() => navigate("Screenplay")}><b>Screenplay</b><span>{project.scenes.length} scenes · write the script</span></button><button onClick={() => navigate("Story Bible")}><b>Story Bible</b><span>world, themes, research, symbols</span></button><button onClick={() => navigate("Timeline")}><b>Timeline</b><span>when story events happen</span></button></div></section>; }
-function Screenplay({ project, scene, setSceneId, changeProject }: { project: Project; scene: Scene | null; setSceneId: (id: string) => void; changeProject: (fn: (project: Project) => Project) => void }) { const addScene = () => { const next = blankScene(); changeProject(item => ({ ...item, scenes: [...item.scenes, next] })); setSceneId(next.id); }; const updateBlock = (blockId: string, key: "type" | "text", value: string) => { if (!scene) return; changeProject(item => ({ ...item, scenes: item.scenes.map(current => current.id !== scene.id ? current : { ...current, title: blockId === current.blocks[0]?.id && key === "text" ? value : current.title, blocks: current.blocks.map(block => block.id === blockId ? { ...block, [key]: value } as Block : block) }) })); }; const addBlock = () => { if (!scene) return; changeProject(item => ({ ...item, scenes: item.scenes.map(current => current.id === scene.id ? { ...current, blocks: [...current.blocks, { id: uid(), type: "action", text: "" }] } : current) })); }; return <section className="screenplay"><aside className="scene-list"><div><span>SCENES</span><button onClick={addScene}>+ Add</button></div>{project.scenes.map((item, index) => <button key={item.id} className={scene?.id === item.id ? "scene active" : "scene"} onClick={() => setSceneId(item.id)}><small>{String(index + 1).padStart(2, "0")}</small>{item.title}</button>)}</aside><div className="script-page"><div className="editor-meta"><span>SCENE {String(project.scenes.findIndex(item => item.id === scene?.id) + 1).padStart(2, "0")}</span><span>SEMANTIC SCREENPLAY</span></div>{scene?.blocks.map(block => <div className={`script-block ${block.type}`} key={block.id}><select value={block.type} aria-label="Element type" onChange={e => updateBlock(block.id, "type", e.target.value)}>{Object.entries(blockLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><textarea value={block.text} aria-label={blockLabels[block.type]} rows={Math.max(1, block.text.split("\n").length)} onChange={e => updateBlock(block.id, "text", e.target.value)} placeholder={blockLabels[block.type]} /></div>)}<button className="add-block" onClick={addBlock}>+ Add screenplay block</button></div></section>; }
-function Story({ project, changeProject }: { project: Project; changeProject: (fn: (project: Project) => Project) => void }) { return <section className="module editor-module"><Heading eyebrow="FREE-FORM DEVELOPMENT" title="Story" description="Use this flexible space for rough ideas, fragments, alternate versions, and prose that has not yet become a screenplay." /><textarea className="prose-editor" value={project.story} onChange={e => changeProject(item => ({ ...item, story: e.target.value }))} placeholder="Write freely…" /></section>; }
-function Characters({ project, changeProject }: { project: Project; changeProject: (fn: (project: Project) => Project) => void }) { const add = () => changeProject(item => ({ ...item, characters: [...item.characters, { id: uid(), name: "New character", role: "", traits: "", backstory: "", goals: "", fears: "", arc: "", speech: "", relationships: "", motifs: "", notes: "", archived: false }] })); const update = (id: string, key: keyof Character, value: string | boolean) => changeProject(item => ({ ...item, characters: item.characters.map(character => character.id === id ? { ...character, [key]: value } : character) })); return <section className="module"><Heading eyebrow="CAST" title="Characters" description="A character reference: role, inner drive, voice, relationships and arc. Character names are kept separate from your story notes." /><button className="accent add-record" onClick={add}>+ Add character</button><div className="record-grid">{project.characters.map(character => <article className="record character-card" key={character.id}><input value={character.name} onChange={e => update(character.id, "name", e.target.value)} aria-label="Character name" /><label>Role<input value={character.role} onChange={e => update(character.id, "role", e.target.value)} /></label><label>Traits<input value={character.traits} onChange={e => update(character.id, "traits", e.target.value)} /></label><label>Goals and fears<textarea value={`${character.goals}\n${character.fears}`} onChange={e => { const [goals, ...fears] = e.target.value.split("\n"); update(character.id, "goals", goals); update(character.id, "fears", fears.join("\n")); }} /></label><label>Backstory / arc<textarea value={`${character.backstory}\n${character.arc}`} onChange={e => { const [backstory, ...arc] = e.target.value.split("\n"); update(character.id, "backstory", backstory); update(character.id, "arc", arc.join("\n")); }} /></label><label>Voice, relationships, motifs and notes<textarea value={[character.speech, character.relationships, character.motifs, character.notes].filter(Boolean).join("\n")} onChange={e => update(character.id, "notes", e.target.value)} /></label><label className="archive"><input type="checkbox" checked={character.archived} onChange={e => update(character.id, "archived", e.target.checked)} /> Archive character</label></article>)}</div></section>; }
-function StoryBible({ project, changeProject }: { project: Project; changeProject: (fn: (project: Project) => Project) => void }) { const add = () => changeProject(item => ({ ...item, bible: [...item.bible, { id: uid(), category: "Plot", title: "New story bible entry", body: "", tags: "", sceneLinks: "" }] })); const update = (id: string, key: keyof BibleEntry, value: string) => changeProject(item => ({ ...item, bible: item.bible.map(entry => entry.id === id ? { ...entry, [key]: value } as BibleEntry : entry) })); return <section className="module"><Heading eyebrow="REFERENCE, NOT PROSE" title="Story Bible" description="The searchable source of truth for your world: plot rules, locations, themes, symbols, research and ideas worth preserving." /><button className="accent add-record" onClick={add}>+ Add reference entry</button><div className="record-grid">{project.bible.map(entry => <article className="record" key={entry.id}><select value={entry.category} onChange={e => update(entry.id, "category", e.target.value)}>{["Plot", "World", "Theme", "Symbolism", "Research", "General"].map(category => <option key={category}>{category}</option>)}</select><input value={entry.title} onChange={e => update(entry.id, "title", e.target.value)} aria-label="Entry title" /><textarea value={entry.body} onChange={e => update(entry.id, "body", e.target.value)} placeholder="What should you remember about this?" /><input value={entry.tags} onChange={e => update(entry.id, "tags", e.target.value)} placeholder="Tags, separated by commas" /><input value={entry.sceneLinks} onChange={e => update(entry.id, "sceneLinks", e.target.value)} placeholder="Related scenes, e.g. 1, 4" /></article>)}</div></section>; }
-function Timeline({ project, changeProject }: { project: Project; changeProject: (fn: (project: Project) => Project) => void }) { const add = () => changeProject(item => ({ ...item, timeline: [...item.timeline, { id: uid(), order: item.timeline.length + 1, label: "New event", storyTime: "", sceneLinks: "", detail: "" }] })); const update = (id: string, key: keyof TimelineEvent, value: string | number) => changeProject(item => ({ ...item, timeline: item.timeline.map(event => event.id === id ? { ...event, [key]: value } as TimelineEvent : event).sort((a, b) => a.order - b.order) })); return <section className="module timeline"><Heading eyebrow="WHEN EVENTS HAPPEN" title="Timeline" description="Track the order inside your story—not your drafting order. Link an event to its screenplay scenes to preserve continuity." /><button className="accent add-record" onClick={add}>+ Add timeline event</button>{project.timeline.length === 0 && <p className="empty-copy">No events yet. Start with the inciting incident, then place major story events around it.</p>}<ol>{project.timeline.map(event => <li key={event.id}><input className="order" type="number" min="1" value={event.order} onChange={e => update(event.id, "order", Number(e.target.value))} /><div><input value={event.label} onChange={e => update(event.id, "label", e.target.value)} aria-label="Event label" /><input value={event.storyTime} onChange={e => update(event.id, "storyTime", e.target.value)} placeholder="Story date / time, e.g. Day 3, midnight" /><textarea value={event.detail} onChange={e => update(event.id, "detail", e.target.value)} placeholder="What happens and why it matters" /><input value={event.sceneLinks} onChange={e => update(event.id, "sceneLinks", e.target.value)} placeholder="Related screenplay scenes" /></div></li>)}</ol></section>; }
-function DirectorNotes({ project, scene, setSceneId }: { project: Project; scene: Scene | null; setSceneId: (id: string) => void }) { return <section className="module"><Heading eyebrow="SCENE-SPECIFIC CRAFT" title="Director Notes" description="These notes attach to one screenplay scene. Use them for how the scene should feel and be staged, rather than story facts or chronology." /><label className="director-selector">Choose scene<select value={scene?.id ?? ""} onChange={e => setSceneId(e.target.value)}>{project.scenes.map((item, index) => <option key={item.id} value={item.id}>{index + 1}. {item.title}</option>)}</select></label><div className="director-explainer"><b>Use Director Notes for:</b> tone, pacing, performance direction, camera, lighting, music and production needs. The editable fields are in the right-hand inspector.</div></section>; }
-function DirectorInspector({ scene, changeProject }: { scene: Scene | null; changeProject: (fn: (project: Project) => Project) => void }) { if (!scene) return null; const update = (key: keyof DirectorNote, value: string) => changeProject(project => ({ ...project, scenes: project.scenes.map(item => item.id === scene.id ? { ...item, notes: { ...item.notes, [key]: value } } : item) })); return <aside className="inspector"><p className="eyebrow">DIRECTOR NOTES</p><h2>{scene.title}</h2>{(Object.keys(scene.notes) as (keyof DirectorNote)[]).map(key => <label key={key}>{key}<textarea value={scene.notes[key]} onChange={e => update(key, e.target.value)} placeholder={`Add ${key} note…`} /></label>)}</aside>; }
-function Exports({ exportText, printScreenplay, exportCurrentProject, exportBackup, restore }: WorkspaceProps) { return <section className="module exports"><Heading eyebrow="PORTABLE COPIES" title="Exports & backup" description="Screenplay exports contain only the screenplay. A project archive contains every creative module in this project. A full backup contains every local account and project." /><div className="export-grid"><button onClick={exportText}><b>Screenplay text</b><small>Downloads a readable .txt of this screenplay only.</small></button><button onClick={printScreenplay}><b>Screenplay PDF</b><small>Opens a clean screenplay print view; choose Save as PDF.</small></button><button onClick={exportCurrentProject}><b>Project archive</b><small>Downloads one .scriptit JSON archive: script, story, characters, bible, timeline and notes.</small></button><button onClick={exportBackup}><b>Full local backup</b><small>Downloads all accounts and their private projects for restoration on this device.</small></button><button onClick={restore}><b>Restore backup</b><small>Replaces the current local workspace with a previously created full backup.</small></button></div></section>; }
-function Settings({ profile, otherProfiles, settings, setSettings, signOut }: WorkspaceProps) { return <section className="module settings"><Heading eyebrow="ACCOUNT & PREFERENCES" title="Settings" description="This is the only place where accounts are listed. To switch accounts, log out and enter that account’s password." /><section className="settings-card"><h2>Your local account</h2><p><strong>{profile.name}</strong><br />{profile.email}</p><button onClick={signOut}>Log out / switch account</button>{otherProfiles.length > 0 && <div className="other-accounts"><span>Other local accounts</span>{otherProfiles.map(account => <p key={account.id}>{account.name} · {account.email}</p>)}</div>}</section><section className="settings-card"><h2>Writing appearance</h2><label>Screenplay font<select value={settings.font} onChange={e => setSettings({ font: e.target.value })}>{["Courier Prime", "Courier New", "IBM Plex Mono", "JetBrains Mono", "Times New Roman"].map(font => <option key={font}>{font}</option>)}</select></label><label>Screenplay text size <output>{settings.fontSize}px</output><input type="range" min="14" max="23" value={settings.fontSize} onChange={e => setSettings({ fontSize: Number(e.target.value) })} /></label><label className="toggle"><input type="checkbox" checked={settings.highContrast} onChange={e => setSettings({ highContrast: e.target.checked })} /> Use high-contrast presentation</label></section><section className="settings-card"><h2>How saving works</h2><p>Editing changes the in-app draft and shows “Unsaved changes.” Click <strong>Save changes</strong> in the top bar to store it locally. Exports always use the last saved version.</p></section></section>; }

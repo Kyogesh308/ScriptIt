@@ -2,6 +2,9 @@
 node_modules/
 dist/
 .npm-cache/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
 # Tauri / Rust
 src-tauri/target/
 # Local application data and secrets
@@ -10,6 +13,9 @@ src-tauri/target/
 *.db
 *.db-shm
 *.db-wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
 backups/
 exports/
 # Editor / OS
