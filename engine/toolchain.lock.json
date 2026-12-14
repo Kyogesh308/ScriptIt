@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "blender": {
+    "version": "5.3.0",
+    "commit_hash": "02f0899d78e3",
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+    "platform": "Windows"
+  },
+  "addons": []
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "decisions": [
+    {
+      "id": "X-01e",
+      "title": "Bespoke Headless Blender Bridge",
+      "status": "accepted",
+      "criteria": {
+        "schema_validated": true,
+        "no_arbitrary_exec": true,
+        "headless_only": true,
+        "temp_profile_isolation": true
+      }
+    },
+    {
+      "id": "D-018",
+      "title": "Render Engine Policy per Shot Type",
+      "status": "accepted",
+      "per_shot_type_policy": {
+        "storyboard_panel": { "engine": "BLENDER_WORKBENCH", "samples": 1, "denoiser": "NONE" },
+        "lookdev_benchmark": { "engine": "CYCLES", "samples": 32, "denoiser": "OPENIMAGEDENOISE" },
+        "eevee_preview": { "engine": "BLENDER_EEVEE_NEXT", "samples": 16, "denoiser": "NONE" }
+      },
+      "evidence_files": [
+        "tests/phase1_tests/reports/evidence/P1-V-15.json",
+        "tests/phase1_tests/reports/evidence/P1-V-18.json"
+      ],
+      "portability_note": "Workbench and Cycles CPU run deterministically in headless mode across Windows and Linux without display server; EEVEE Next requires GPU/OpenGL context."
+    },
+    {
+      "id": "X-RC",
+      "title": "Render Budget Exceedance Trigger Evaluation",
+      "status": "not_triggered",
+      "max_frame_ms": 30000,
+      "measured_frame_ms": 420
+    }
+  ]
+}

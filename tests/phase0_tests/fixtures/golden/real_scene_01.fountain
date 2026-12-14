@@ -1,0 +1,166 @@
+Title: NICKED
+Credit: Written by
+Author: K Yogesh
+Draft date: First Draft (2026-12-13)
+Contact: kondapathniyogesh@gmail.com
+Notes: Scripted Pipeline Source v1
+
+[[@meta
+version: 1
+reference_frame: camera
+strict_mode: true
+]]
+
+[[@character CHR_ETHAN
+name: Dr. Ethan
+cues: DR. ETHAN
+]]
+
+[[@character CHR_NICK
+name: Nick
+cues: NICK, NICK (V.O.)
+appearance: 28, crisp white shirt, hospital apron, stethoscope around neck
+voice_note: Controlled, warm with patients, sharp when triggered
+]]
+
+[[@location LOC_HOSPITAL_CORRIDORS
+name: St. Michael's Hospital - Corridors
+int_ext: INT.
+description: Bright, briskly paced suburban hospital corridor leading to Nick's cabin.
+anchors:
+  corridor_center: Main hallway outside Nick's cabin [exclusive]
+  cabin_door: Entrance to Nick's cabin [exclusive]
+]]
+
+[[@location LOC_MEDSTAY_ROOM
+name: Nick's Room - Medstay
+int_ext: INT.
+description: Minimalistic, sterile white apartment overlooking St. Michael's Hospital. Stethoscope on wall hook, aprons, medical records on desk.
+anchors:
+  bed: Minimalist single bed [exclusive]
+  mirror: Bathroom/dressing mirror [exclusive]
+  balcony: Balcony overlooking St. Michael's Hospital [exclusive]
+]]
+
+[[@location LOC_NICK_BEDROOM_2008
+name: Nick's Bedroom (2008)
+int_ext: INT.
+description: Pitch-dark childhood bedroom lit only by lightning flashes. Iron Man poster, school bag, ticking clock at 10:12 PM, blinking camcorder.
+anchors:
+  bed: Childhood bed against the wall [exclusive]
+  doorway: Bedroom door where the shadow creeps [exclusive]
+  desk_chair: Chair holding the school bag and camcorder [exclusive]
+]]
+
+[[@object OBJ_CAMCORDER
+name: Camcorder
+category: prop
+description: 2008 handheld camcorder with faintly blinking red recording LED.
+]]
+
+[[@object OBJ_STETHOSCOPE
+name: Stethoscope
+category: prop
+description: Clinical stethoscope hanging from the wall hook in Medstay.
+]]
+
+[[@scene SC001
+number: 1
+status: ready
+]]
+
+> FADE IN:
+
+INT. NICK'S BEDROOM - NIGHT - 10:12 PM - SEPT, 2008
+
+[[@shot SHOT_001
+scene: SC001
+location: LOC_NICK_BEDROOM_2008
+storyboard: Wide of pitch-dark bedroom; lightning strobes reveal clock 10:12 PM, Iron Man poster, and 10-year-old Nick curled on bed.
+named_anchors:
+  CHR_NICK: bed
+  OBJ_CAMCORDER: desk_chair
+camera:
+  size: wide
+  angle: low
+  movement: static
+  lens_mm: 24
+  framing_note: Doorway shadow looming in background
+transition_out: match_cut
+]]
+
+A PITCH-DARK room, broken only by the FLICKER OF LIGHTNING. The room is still. With every flash of Thunder, the room briefly reveals itself — the CLOCK TICKING: 10:12 PM, a SCHOOL BAG on a chair, an IRON MAN poster, and a CAMCORDER blinking faintly. 10-YEAR-OLD NICK curls up on his bed, shaking with fear as a shadow creeps near the door.
+
+NICK
+(terrified)
+Aaahh!! Dad! Help me, DAD...
+
+The door handle turns. Panicked, Nick throws himself under the blanket. Footsteps. Slow. Heavy. The blanket tugs, ready to be pulled off...
+
+MATCH CUT TO:
+
+[[@scene SC002
+number: 2
+status: ready
+]]
+
+INT. NICK'S ROOM - MEDSTAY - MORNING - PRESENT DAY
+
+[[@shot SHOT_002
+scene: SC002
+location: LOC_MEDSTAY_ROOM
+storyboard: Match-cut close-up on Nick (28) jolting awake, throwing off the blanket as the alarm rings.
+named_anchors:
+  CHR_ETHAN: balcony
+  CHR_NICK: bed
+  OBJ_STETHOSCOPE: mirror
+camera:
+  size: close_up
+  angle: eye_level
+  movement: static
+  lens_mm: 50
+  framing_note: Centered on Nick sitting up
+transition_out: cut
+]]
+
+NICK (28) jolts awake, THROWING OFF THE BLANKET with a sharp breath. The ALARM RINGS. Plain white walls, minimalistic, quiet. A STETHOSCOPE hangs from the wall, APRONS draped over a hook, MEDICAL RECORDS on a desk.
+
+NICK (V.O.)
+Every day is worth living no matter how bad those first 5 mins of the day were.
+
+Nick showers, buttons his crisp white shirt, and looks out at ST. MICHAEL'S HOSPITAL from his balcony sipping coffee. Downstairs, DR. ETHAN laughs with colleagues.
+
+DR. ETHAN
+Too low? you should've shown him some hot pics and checked him... HAHAHA!!
+
+NICK (V.O.)
+Oh! I almost forgot to introduce myself. Hi, I am Nick. I'm an orthopedist. and this, is my story.
+
+> TITLE CARD: NICKED <
+
+[[@scene SC003
+number: 3
+status: ready
+]]
+
+INT. ST. MICHAEL'S HOSPITAL - CORRIDORS - SAME MORNING
+
+[[@shot SHOT_003
+scene: SC003
+location: LOC_HOSPITAL_CORRIDORS
+storyboard: Steadicam tracking shot following Nick briskly through the hospital corridor wearing his apron, reviewing a chart, entering his cabin.
+named_anchors:
+  CHR_NICK: corridor_center
+camera:
+  size: medium
+  angle: eye_level
+  movement: tracking
+  lens_mm: 35
+  framing_note: Nick framed center, hospital bustle behind
+transition_out: cut
+]]
+
+NICK WALKS briskly through the corridors of the hospital wearing an APRON, VIEWING a patient's record, talking to his fellow doctor and greeting his head nurse as he steps into his cabin.
+
+NICK (V.O.)
+We usually get many cases for a sub-urban city we live, thanks to the highway nearby. Yet, everything's always in control.

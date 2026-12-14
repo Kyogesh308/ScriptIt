@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "profiles": [{ "id": "p1", "name": "Konda", "email": "k@example.com", "password": "plaintext-password" }],
+  "projects": [
+    {
+      "id": "proj-v2",
+      "profileId": "p1",
+      "title": "V2 Legacy Script",
+      "scenes": [
+        { "id": "s1", "title": "INT. ROOM - DAY", "blocks": [{ "id": "b1", "type": "scene", "text": "INT. ROOM - DAY" }], "notes": { "tone": "Tense" } }
+      ],
+      "characters": [
+        { "id": "c1", "name": "Arjun", "goals": "Truth\nSecondary", "fears": "Failure", "speech": "Clipped", "notes": "Clipped\nExtra" }
+      ],
+      "bible": [{ "id": "bib1", "category": "Plot", "title": "Rule", "body": "No phones", "sceneLinks": "1, 99" }],
+      "timeline": [{ "id": "t1", "order": 1, "label": "Start", "storyTime": "08:00", "sceneLinks": "1", "detail": "Begins" }]
+    }
+  ]
+}

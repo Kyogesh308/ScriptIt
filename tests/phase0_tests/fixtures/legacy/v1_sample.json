@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "profiles": [{ "id": "p1", "name": "Konda", "email": "k@example.com" }],
+  "projects": [
+    {
+      "id": "proj-v1",
+      "profileId": "p1",
+      "title": "V1 Legacy Script",
+      "scenes": [
+        { "id": "s1", "title": "INT. LAB - NIGHT", "blocks": [{ "id": "b1", "type": "scene", "text": "INT. LAB - NIGHT" }], "notes": { "tone": "Moody" } }
+      ],
+      "story": "Early draft.",
+      "characters": [{ "id": "c1", "name": "Ravi", "role": "Student" }],
+      "bible": []
+    }
+  ]
+}

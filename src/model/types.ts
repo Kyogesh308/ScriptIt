@@ -11,6 +11,11 @@ export type WorkspaceTab =
   | "Continuity"
   | "Search"
   | "Readiness"
+  | "Env & Anchors (G3)"
+  | "Character (G2)"
+  | "Storyboard (G4)"
+  | "Look-Dev"
+  | "Render Jobs"
   | "Exports"
   | "Settings";
 
@@ -458,6 +463,18 @@ export interface Project {
   snapshots: Snapshot[];
   opLog: OperationLogEntry[];
   g1Approval: G1Approval | null;
+  phase1?: {
+    anchorBindings?: Record<
+      string,
+      { xUm: number; yUm: number; zUm: number; yawUdeg: number; clearanceUm: number }
+    >;
+    lookdevPreset?: string;
+    renderEngine?: "WORKBENCH" | "EEVEE" | "CYCLES";
+    g2ApprovedAt?: string;
+    g3ApprovedAt?: string;
+    g4ApprovedAt?: string;
+    visualContractApprovedAt?: string;
+  };
   createdAt: string;
   updatedAt: string;
 }

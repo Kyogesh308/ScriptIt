@@ -196,12 +196,22 @@ fn run_engine_rpc(method: String, params: serde_json::Value) -> EngineResponse {
         "params": params
     });
 
-    let child = Command::new("scripted")
-        .arg("rpc")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn();
+    let local_venv_py = PathBuf::from("../engine/.venv/Scripts/python.exe");
+    let child = if local_venv_py.exists() {
+        Command::new(local_venv_py)
+            .args(["-m", "scripted.cli", "rpc"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+    } else {
+        Command::new("scripted")
+            .arg("rpc")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+    };
 
     match child {
         Err(_) => EngineResponse {

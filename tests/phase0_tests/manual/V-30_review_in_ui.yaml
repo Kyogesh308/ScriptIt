@@ -1,0 +1,6 @@
+item: V-30_review_in_ui
+approved: false
+by: ""
+date: ""
+evidence: src/workspaces/ReadinessSearchExports.tsx
+notes: "Awaiting owner review of Readiness & G1 approval inside ScriptIt UI."

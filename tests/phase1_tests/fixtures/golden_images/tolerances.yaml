@@ -1,0 +1,11 @@
+version: "1.0"
+frozen: true
+hash_algorithm: sha256
+thresholds:
+  ssim_min: 0.98
+  mae_max: 0.015
+  exact_hash_engines:
+    - BLENDER_WORKBENCH
+  perceptual_engines:
+    - CYCLES
+    - BLENDER_EEVEE_NEXT

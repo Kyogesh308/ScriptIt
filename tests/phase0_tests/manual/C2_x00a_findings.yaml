@@ -1,0 +1,6 @@
+item: C2_x00a_findings
+approved: false
+by: ""
+date: ""
+evidence: engine/src/scripted/toolchain/doctor.py
+notes: "Awaiting X-00a Blender determinism baseline run on target Windows 11 hardware."

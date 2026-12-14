@@ -1,0 +1,105 @@
+Title: Sample Phase 0 - The Late Bell
+Author: Project Owner
+
+[[@location LOC_CLASSROOM
+name: Classroom
+description: Old brick classroom, tall windows, late afternoon light.
+anchors:
+  - name: desk_left
+    description: Teacher's desk, left of the room, near the blackboard.
+  - name: window_wall
+    description: Centre of the window wall.
+  - name: door_main
+    description: Main door, rear right.
+]]
+
+[[@character CHR_ARJUN
+name: Arjun
+appearance: Tall, lean, short black hair, trimmed beard.
+attire_default: ATT_ARJUN_CASUAL
+]]
+
+[[@character CHR_RAVI
+name: Ravi
+appearance: Shorter, round glasses, loose curly hair.
+attire_default: ATT_RAVI_UNIFORM
+]]
+
+[[@attire ATT_ARJUN_CASUAL
+character: CHR_ARJUN
+description: Grey shirt, dark trousers.
+]]
+
+[[@attire ATT_RAVI_UNIFORM
+character: CHR_RAVI
+description: White shirt, navy school tie.
+]]
+
+[[@object OBJ_LAMP_01
+name: Desk lamp
+description: Brass desk lamp with a green shade.
+location: LOC_CLASSROOM
+]]
+
+INT. CLASSROOM - DAY
+
+[[@shot SHOT_001
+scene: SC001
+location: LOC_CLASSROOM
+storyboard: Wide view. Arjun at the desk, Ravi hesitating at the door.
+named_anchors:
+  CHR_ARJUN: desk_left
+  CHR_RAVI: door_main
+  OBJ_LAMP_01: window_wall
+relations:
+  - subject: OBJ_LAMP_01
+    relation: behind
+    object: CHR_ARJUN
+    frame: scene
+camera:
+  size: wide
+  angle: eye_level
+  movement: static
+  lens_mm: 35
+duration_ms: 4000
+transition_out: cut
+]]
+
+Arjun grades papers. The bell has already rung. Ravi lingers at the door.
+
+[[@shot SHOT_002
+scene: SC001
+location: LOC_CLASSROOM
+storyboard: Medium shot on Arjun, slight low angle.
+named_anchors:
+  CHR_ARJUN: desk_left
+camera:
+  size: medium
+  angle: low
+  movement: static
+  lens_mm: 50
+transition_out: cut
+]]
+
+ARJUN
+(angrily)
+You are late again.
+
+[[@shot SHOT_003
+scene: SC001
+location: LOC_CLASSROOM
+storyboard: Medium over-the-shoulder, Ravi facing Arjun.
+named_anchors:
+  CHR_RAVI: door_main
+  CHR_ARJUN: desk_left
+camera:
+  size: over_the_shoulder
+  angle: eye_level
+  movement: static
+  lens_mm: 50
+transition_out: cut
+]]
+
+RAVI
+(nervously)
+The bus broke down, sir.

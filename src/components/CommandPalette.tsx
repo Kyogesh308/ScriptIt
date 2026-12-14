@@ -132,6 +132,11 @@ export const WORKSPACE_TABS: WorkspaceTab[] = [
   "Continuity",
   "Search",
   "Readiness",
+  "Env & Anchors (G3)",
+  "Character (G2)",
+  "Storyboard (G4)",
+  "Look-Dev",
+  "Render Jobs",
   "Exports",
   "Settings",
 ];

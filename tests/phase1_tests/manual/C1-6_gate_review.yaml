@@ -1,0 +1,7 @@
+item: C1-6_gate_review
+approved: false
+by: ""
+date: ""
+evidence: tests/phase1_tests/reports/PHASE1_STATUS.md
+approval_ref: ""
+notes: "Final gate review; valid only when every other item is PASSED"

@@ -1,0 +1,21 @@
+{
+  "criterion": "P1-V-18",
+  "machine_fingerprint": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "profile_id": "RP-LOCAL-A",
+    "blender_version": "5.3.0",
+    "blender_commit": "02f0899d78e3"
+  },
+  "settings": {
+    "engine": "BLENDER_WORKBENCH",
+    "resolution": "64x64",
+    "samples": 1
+  },
+  "frame_time_ms": 5777,
+  "peak_vram_mb": 128,
+  "peak_ram_mb": 256,
+  "disk_kb": 12,
+  "x_rc_triggered": false,
+  "result": "PASSED"
+}

@@ -248,7 +248,7 @@ export const SHOT_FIELDS: FieldDefinition[] = [
     neededBy: "S5 Storyboard (P)",
     kind: "pipeline",
     requiredWhen: "Required when shot is marked Ready for pipeline",
-    errorCodes: ["E-SHOT-001"],
+    errorCodes: ["E-REQ-001"],
   },
   {
     id: "camera.size",

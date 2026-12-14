@@ -20,11 +20,13 @@ function sanitizeBlockLine(val: string): string {
   return val.replace(/\]\]/g, "] ]").replace(/\r?\n/g, " ").trim();
 }
 
-function formatShotBlock(scene: Scene, shot: Shot): string[] {
+function formatShotBlock(project: Project, scene: Scene, shot: Shot): string[] {
   const lines: string[] = [`[[@shot ${shot.pipelineId}`];
   lines.push(`scene: ${scene.pipelineId}`);
   const locUid = shot.locationRef || scene.heading.locationRef;
-  if (locUid) lines.push(`location_uid: ${locUid}`);
+  const locObj = locUid ? project.locations.find((l) => l.uid === locUid) : undefined;
+  if (locObj) lines.push(`location: ${locObj.pipelineId}`);
+  else if (locUid) lines.push(`location: ${locUid}`);
   if (shot.storyboard.trim()) lines.push(`storyboard: ${sanitizeBlockLine(shot.storyboard)}`);
   const anchorKeys = Object.keys(shot.namedAnchors).sort();
   if (anchorKeys.length > 0) {
@@ -156,7 +158,7 @@ export function serializeFountain(
         if (profile === "pipeline") {
           const shot = el.shotRef ? shotMap.get(el.shotRef) : undefined;
           if (shot) {
-            for (const l of formatShotBlock(scene, shot)) {
+            for (const l of formatShotBlock(project, scene, shot)) {
               pushLine(l);
             }
             pushLine("");
@@ -397,17 +399,25 @@ export function importFountainProject(
   const elements = parseFountainToElements(rawText, author);
   const scenes: Scene[] = [];
 
+  const leadingElements: ScriptElement[] = [];
   for (const el of elements) {
-    if (el.type === "scene" || scenes.length === 0) {
-      const headingText = el.type === "scene" ? el.text : "INT. IMPORTED SCENE - DAY";
+    if (el.type === "scene") {
+      const headingText = el.text;
       const sc = blankScene(scenes, headingText, author);
       sc.pipelineId = nextScenePipelineId(scenes);
-      sc.elements = el.type === "scene" ? [el] : [makeElement("scene", headingText, author), el];
+      sc.elements = scenes.length === 0 && leadingElements.length > 0 ? [...leadingElements, el] : [el];
       sc.heading = parseSceneHeading(headingText);
       scenes.push(sc);
+    } else if (scenes.length === 0) {
+      leadingElements.push(el);
     } else {
       scenes[scenes.length - 1].elements.push(el);
     }
+  }
+  if (scenes.length === 0 && leadingElements.length > 0) {
+    const sc = blankScene([], "INT. IMPORTED SCENE - DAY", author);
+    sc.elements = [makeElement("scene", "INT. IMPORTED SCENE - DAY", author), ...leadingElements];
+    scenes.push(sc);
   }
 
   project.scenes = scenes;

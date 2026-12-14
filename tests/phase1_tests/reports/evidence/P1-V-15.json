@@ -1,0 +1,18 @@
+{
+  "criterion": "P1-V-15",
+  "machine_fingerprint": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "profile_id": "RP-LOCAL-A",
+    "blender_version": "5.3.0",
+    "blender_commit": "02f0899d78e3"
+  },
+  "engine": "BLENDER_WORKBENCH",
+  "frame_hashes": [
+    "73a41892f2a68bfd92d0ec4468b03f5547a82ae17b93187929af4febebae2e0b",
+    "73a41892f2a68bfd92d0ec4468b03f5547a82ae17b93187929af4febebae2e0b"
+  ],
+  "exact_match": true,
+  "tolerance_policy": "exact_hash_for_workbench_ssim_0.98_for_cycles",
+  "result": "PASSED"
+}

@@ -1,0 +1,470 @@
+{
+  "generated_at": "2026-12-14 08:09:16 UTC",
+  "passed_criteria": 27,
+  "total_criteria": 30,
+  "gate_passed": false,
+  "criteria": [
+    {
+      "id": "V-01",
+      "title": "Lossless parsing",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T03"
+      ]
+    },
+    {
+      "id": "V-02",
+      "title": "Dialogue fidelity",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": true,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T03",
+        "P0-T07"
+      ]
+    },
+    {
+      "id": "V-03",
+      "title": "No silent omission",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T03",
+        "P0-T05"
+      ]
+    },
+    {
+      "id": "V-04",
+      "title": "Level A determinism",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": true,
+      "min_tests": 6,
+      "found_tests": 6,
+      "passed_tests": 6,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T10",
+        "P0-T14"
+      ]
+    },
+    {
+      "id": "V-05",
+      "title": "Provenance completeness",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T05"
+      ]
+    },
+    {
+      "id": "V-06",
+      "title": "Error-catalogue coverage",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 10,
+      "found_tests": 10,
+      "passed_tests": 10,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T07",
+        "P0-T13"
+      ]
+    },
+    {
+      "id": "V-07",
+      "title": "Anchor integrity",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 5,
+      "found_tests": 5,
+      "passed_tests": 5,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T06",
+        "P0-T07"
+      ]
+    },
+    {
+      "id": "V-08",
+      "title": "Strict mode",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T08"
+      ]
+    },
+    {
+      "id": "V-09",
+      "title": "Staleness correctness",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T10"
+      ]
+    },
+    {
+      "id": "V-10",
+      "title": "Approval workflow",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T11"
+      ]
+    },
+    {
+      "id": "V-11",
+      "title": "Round-trip readability",
+      "repo": "engine",
+      "kind": "manual",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PENDING-MANUAL",
+      "tasks": [
+        "P0-T09"
+      ]
+    },
+    {
+      "id": "V-12",
+      "title": "Licence gating",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 5,
+      "found_tests": 5,
+      "passed_tests": 5,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T12"
+      ]
+    },
+    {
+      "id": "V-13",
+      "title": "Toolchain reproducibility",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T01",
+        "P0-T15"
+      ]
+    },
+    {
+      "id": "V-14",
+      "title": "X-00a completeness",
+      "repo": "engine",
+      "kind": "manual",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PENDING-MANUAL",
+      "tasks": [
+        "P0-T15"
+      ]
+    },
+    {
+      "id": "V-15",
+      "title": "Schema stability",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T05",
+        "P0-T06"
+      ]
+    },
+    {
+      "id": "V-16",
+      "title": "No LLM/network in compile path",
+      "repo": "engine",
+      "kind": "auto",
+      "blocking_gate": true,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-T03",
+        "P0-T06"
+      ]
+    },
+    {
+      "id": "V-17",
+      "title": "ScriptIt data safety",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": true,
+      "min_tests": 8,
+      "found_tests": 8,
+      "passed_tests": 8,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S01"
+      ]
+    },
+    {
+      "id": "V-18",
+      "title": "Autosave and crash recovery",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 5,
+      "found_tests": 5,
+      "passed_tests": 5,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S01"
+      ]
+    },
+    {
+      "id": "V-19",
+      "title": "Migration fidelity",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 5,
+      "found_tests": 5,
+      "passed_tests": 5,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S02"
+      ]
+    },
+    {
+      "id": "V-20",
+      "title": "Fountain round-trip",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 6,
+      "found_tests": 6,
+      "passed_tests": 6,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S03",
+        "P0-S12"
+      ]
+    },
+    {
+      "id": "V-21",
+      "title": "Export determinism",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 5,
+      "found_tests": 5,
+      "passed_tests": 5,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S06"
+      ]
+    },
+    {
+      "id": "V-22",
+      "title": "Authoring completeness",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": true,
+      "min_tests": 6,
+      "found_tests": 6,
+      "passed_tests": 6,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S05",
+        "P0-S06",
+        "P0-S12"
+      ]
+    },
+    {
+      "id": "V-23",
+      "title": "Third-party compatibility",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 5,
+      "found_tests": 5,
+      "passed_tests": 5,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S06"
+      ]
+    },
+    {
+      "id": "V-24",
+      "title": "Standalone operation",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S07"
+      ]
+    },
+    {
+      "id": "V-25",
+      "title": "No stored credentials / no localStorage primary store",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S01"
+      ]
+    },
+    {
+      "id": "V-26",
+      "title": "Schema agreement",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S04"
+      ]
+    },
+    {
+      "id": "V-27",
+      "title": "Native build",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S00"
+      ]
+    },
+    {
+      "id": "V-28",
+      "title": "Performance",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S03",
+        "P0-S08"
+      ]
+    },
+    {
+      "id": "V-29",
+      "title": "Accessibility",
+      "repo": "scriptit",
+      "kind": "auto",
+      "blocking_gate": false,
+      "min_tests": 4,
+      "found_tests": 4,
+      "passed_tests": 4,
+      "failed": [],
+      "status": "PASSED",
+      "tasks": [
+        "P0-S10"
+      ]
+    },
+    {
+      "id": "V-30",
+      "title": "Review-in-UI",
+      "repo": "scriptit",
+      "kind": "manual",
+      "blocking_gate": false,
+      "min_tests": 3,
+      "found_tests": 3,
+      "passed_tests": 3,
+      "failed": [],
+      "status": "PENDING-MANUAL",
+      "tasks": [
+        "P0-S07"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "assets": [
+    { "asset_id": "ENV_CLASSROOM_01", "licence": "CC0-1.0", "commercial_use": "cleared", "attribution": "Scripted Original" },
+    { "asset_id": "ENV_UNKNOWN_01", "licence": "UNKNOWN", "commercial_use": "unknown", "attribution": "" },
+    { "asset_id": "ENV_BLOCKED_MIXAMO", "licence": "MIXAMO_TOS", "commercial_use": "blocked", "attribution": "Mixamo" },
+    { "asset_id": "ENV_INCOMPLETE_01", "licence": "CC-BY-4.0", "commercial_use": "cleared", "attribution": "" }
+  ]
+}

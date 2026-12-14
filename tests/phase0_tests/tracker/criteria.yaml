@@ -1,0 +1,214 @@
+criteria:
+  - id: V-01
+    title: Lossless parsing
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P0-T03]
+    blocking_gate: false
+  - id: V-02
+    title: Dialogue fidelity
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P0-T03, P0-T07]
+    blocking_gate: true
+  - id: V-03
+    title: No silent omission
+    repo: engine
+    kind: auto
+    min_tests: 3
+    tasks: [P0-T03, P0-T05]
+    blocking_gate: false
+  - id: V-04
+    title: Level A determinism
+    repo: engine
+    kind: auto
+    min_tests: 6
+    tasks: [P0-T10, P0-T14]
+    blocking_gate: true
+  - id: V-05
+    title: Provenance completeness
+    repo: engine
+    kind: auto
+    min_tests: 3
+    tasks: [P0-T05]
+    blocking_gate: false
+  - id: V-06
+    title: Error-catalogue coverage
+    repo: engine
+    kind: auto
+    min_tests: 10
+    tasks: [P0-T07, P0-T13]
+    blocking_gate: false
+  - id: V-07
+    title: Anchor integrity
+    repo: engine
+    kind: auto
+    min_tests: 5
+    tasks: [P0-T06, P0-T07]
+    blocking_gate: false
+  - id: V-08
+    title: Strict mode
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P0-T08]
+    blocking_gate: false
+  - id: V-09
+    title: Staleness correctness
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P0-T10]
+    blocking_gate: false
+  - id: V-10
+    title: Approval workflow
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P0-T11]
+    blocking_gate: false
+  - id: V-11
+    title: Round-trip readability
+    repo: engine
+    kind: manual
+    manual_file: V-11_roundtrip_readability.yaml
+    min_tests: 3
+    tasks: [P0-T09]
+    blocking_gate: false
+  - id: V-12
+    title: Licence gating
+    repo: engine
+    kind: auto
+    min_tests: 5
+    tasks: [P0-T12]
+    blocking_gate: false
+  - id: V-13
+    title: Toolchain reproducibility
+    repo: engine
+    kind: auto
+    min_tests: 3
+    tasks: [P0-T01, P0-T15]
+    blocking_gate: false
+  - id: V-14
+    title: X-00a completeness
+    repo: engine
+    kind: manual
+    manual_file: C2_x00a_findings.yaml
+    min_tests: 3
+    tasks: [P0-T15]
+    blocking_gate: false
+  - id: V-15
+    title: Schema stability
+    repo: engine
+    kind: auto
+    min_tests: 3
+    tasks: [P0-T05, P0-T06]
+    blocking_gate: false
+  - id: V-16
+    title: No LLM/network in compile path
+    repo: engine
+    kind: auto
+    min_tests: 3
+    tasks: [P0-T03, P0-T06]
+    blocking_gate: true
+  - id: V-17
+    title: ScriptIt data safety
+    repo: scriptit
+    kind: auto
+    min_tests: 8
+    tasks: [P0-S01]
+    blocking_gate: true
+  - id: V-18
+    title: Autosave and crash recovery
+    repo: scriptit
+    kind: auto
+    min_tests: 5
+    tasks: [P0-S01]
+    blocking_gate: false
+  - id: V-19
+    title: Migration fidelity
+    repo: scriptit
+    kind: auto
+    min_tests: 5
+    tasks: [P0-S02]
+    blocking_gate: false
+  - id: V-20
+    title: Fountain round-trip
+    repo: scriptit
+    kind: auto
+    min_tests: 6
+    tasks: [P0-S03, P0-S12]
+    blocking_gate: false
+  - id: V-21
+    title: Export determinism
+    repo: scriptit
+    kind: auto
+    min_tests: 5
+    tasks: [P0-S06]
+    blocking_gate: false
+  - id: V-22
+    title: Authoring completeness
+    repo: scriptit
+    kind: auto
+    min_tests: 6
+    tasks: [P0-S05, P0-S06, P0-S12]
+    blocking_gate: true
+  - id: V-23
+    title: Third-party compatibility
+    repo: scriptit
+    kind: auto
+    min_tests: 5
+    tasks: [P0-S06]
+    blocking_gate: false
+  - id: V-24
+    title: Standalone operation
+    repo: scriptit
+    kind: auto
+    min_tests: 4
+    tasks: [P0-S07]
+    blocking_gate: false
+  - id: V-25
+    title: No stored credentials / no localStorage primary store
+    repo: scriptit
+    kind: auto
+    min_tests: 3
+    tasks: [P0-S01]
+    blocking_gate: false
+  - id: V-26
+    title: Schema agreement
+    repo: scriptit
+    kind: auto
+    min_tests: 4
+    tasks: [P0-S04]
+    blocking_gate: false
+  - id: V-27
+    title: Native build
+    repo: scriptit
+    kind: auto
+    min_tests: 3
+    tasks: [P0-S00]
+    blocking_gate: false
+  - id: V-28
+    title: Performance
+    repo: scriptit
+    kind: auto
+    min_tests: 4
+    tasks: [P0-S03, P0-S08]
+    blocking_gate: false
+  - id: V-29
+    title: Accessibility
+    repo: scriptit
+    kind: auto
+    min_tests: 4
+    tasks: [P0-S10]
+    blocking_gate: false
+  - id: V-30
+    title: Review-in-UI
+    repo: scriptit
+    kind: manual
+    manual_file: V-30_review_in_ui.yaml
+    min_tests: 3
+    tasks: [P0-S07]
+    blocking_gate: false

@@ -1,0 +1,6 @@
+item: C3_gate_review
+approved: false
+by: ""
+date: ""
+evidence: tests/phase0_tests/reports/PHASE0_STATUS.md
+notes: "Final Phase 0 gate sign-off; valid only when all automated criteria and other manual files are approved."

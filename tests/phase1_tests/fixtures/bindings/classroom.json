@@ -1,0 +1,8 @@
+{
+  "location_id": "LOC_CLASSROOM",
+  "anchors": [
+    { "anchor_id": "LOC_CLASSROOM.desk_left", "pos_um": [-1500000, 0, 0], "rot_udeg": [0, 0, 0], "exclusive": true },
+    { "anchor_id": "LOC_CLASSROOM.window_wall", "pos_um": [2500000, 1200000, 0], "rot_udeg": [0, 0, 90000000], "exclusive": false },
+    { "anchor_id": "LOC_CLASSROOM.door_main", "pos_um": [0, -3000000, 0], "rot_udeg": [0, 0, 180000000], "exclusive": true }
+  ]
+}

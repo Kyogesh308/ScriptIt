@@ -1,0 +1,230 @@
+criteria:
+  - id: P1-V-01
+    title: Command API conformance
+    repo: engine
+    kind: auto
+    min_tests: 14
+    tasks: [P1-T03]
+    blocking_gate: true
+  - id: P1-V-02
+    title: Plan determinism (Level A)
+    repo: engine
+    kind: auto
+    min_tests: 7
+    tasks: [P1-T05]
+    blocking_gate: true
+  - id: P1-V-03
+    title: No floats / no absolute paths
+    repo: engine
+    kind: auto
+    min_tests: 5
+    tasks: [P1-T04]
+    blocking_gate: true
+  - id: P1-V-04
+    title: Scene build correctness
+    repo: engine
+    kind: auto
+    min_tests: 6
+    tasks: [P1-T02, P1-T05]
+    blocking_gate: true
+    needs_blender: true
+  - id: P1-V-05
+    title: Anchor completeness and accuracy
+    repo: engine
+    kind: auto
+    min_tests: 7
+    tasks: [P1-T06]
+    blocking_gate: true
+  - id: P1-V-06
+    title: No unanchored placement
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P1-T06]
+    blocking_gate: true
+  - id: P1-V-07
+    title: Spatial relations
+    repo: engine
+    kind: auto
+    min_tests: 6
+    tasks: [P1-T06, P1-T15]
+    blocking_gate: true
+  - id: P1-V-08
+    title: Camera checks
+    repo: engine
+    kind: auto
+    min_tests: 9
+    tasks: [P1-T08, P1-T15]
+    blocking_gate: true
+  - id: P1-V-09
+    title: Storyboard completeness
+    repo: engine
+    kind: auto
+    min_tests: 6
+    tasks: [P1-T12]
+    blocking_gate: true
+  - id: P1-V-10
+    title: Revision isolation
+    repo: engine
+    kind: auto
+    min_tests: 6
+    tasks: [P1-T13]
+    blocking_gate: true
+  - id: P1-V-11
+    title: Approval integrity
+    repo: engine
+    kind: auto
+    min_tests: 5
+    tasks: [P1-T12]
+    blocking_gate: true
+  - id: P1-V-12
+    title: Render job integrity
+    repo: engine
+    kind: auto
+    min_tests: 10
+    tasks: [P1-T10]
+    blocking_gate: true
+  - id: P1-V-13
+    title: Resume correctness
+    repo: engine
+    kind: auto
+    min_tests: 5
+    tasks: [P1-T10]
+    blocking_gate: true
+  - id: P1-V-14
+    title: Portability checks (REQ-RB)
+    repo: engine
+    kind: auto
+    min_tests: 6
+    tasks: [P1-T10]
+    blocking_gate: true
+  - id: P1-V-15
+    title: Determinism Level B measured
+    repo: engine
+    kind: measured
+    min_tests: 4
+    evidence: reports/evidence/P1-V-15.json
+    tasks: [P1-T16]
+    blocking_gate: true
+    needs_blender: true
+  - id: P1-V-16
+    title: Visual contract approved
+    repo: engine
+    kind: manual
+    min_tests: 4
+    manual_file: manual/C1-3_visual_contract.yaml
+    tasks: [P1-T11]
+    blocking_gate: true
+  - id: P1-V-17
+    title: Engine decision recorded
+    repo: engine
+    kind: auto
+    min_tests: 3
+    tasks: [P1-T11]
+    blocking_gate: true
+  - id: P1-V-18
+    title: Budgets recorded
+    repo: engine
+    kind: measured
+    min_tests: 3
+    evidence: reports/evidence/P1-V-18.json
+    tasks: [P1-T11]
+    blocking_gate: true
+    needs_blender: true
+  - id: P1-V-19
+    title: Licence gating
+    repo: engine
+    kind: auto
+    min_tests: 6
+    tasks: [P1-T17]
+    blocking_gate: true
+  - id: P1-V-20
+    title: Proxy labelling
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P1-T07]
+    blocking_gate: true
+  - id: P1-V-21
+    title: No LLM or network in build/render path
+    repo: engine
+    kind: auto
+    min_tests: 3
+    tasks: [P1-T02, P1-T15]
+    blocking_gate: true
+  - id: P1-V-22
+    title: UI completeness
+    repo: app
+    kind: auto
+    min_tests: 12
+    tasks: [P1-T12]
+    blocking_gate: true
+  - id: P1-V-23
+    title: Image regression
+    repo: engine
+    kind: auto
+    min_tests: 4
+    tasks: [P1-T16]
+    blocking_gate: true
+  - id: P1-V-24
+    title: Phase 0 regression
+    repo: engine
+    kind: auto
+    min_tests: 1
+    tasks: [P1-T01]
+    blocking_gate: true
+
+tasks:
+  - id: P1-T01
+    title: Bootstrap & pinned Blender
+    min_tests: 3
+  - id: P1-T02
+    title: Bridge & runner validation
+    min_tests: 4
+    manual_file: manual/C1-0_bridge_and_api.yaml
+  - id: P1-T03
+    title: Command API docs parity
+    min_tests: 1
+  - id: P1-T04
+    title: Coordinate conventions enforced
+    min_tests: 1
+  - id: P1-T05
+    title: Plan provenance & IR blocking guard
+    min_tests: 3
+  - id: P1-T06
+    title: Environment & anchor rules
+    min_tests: 6
+    manual_file: manual/C1-1_G3_environment.yaml
+  - id: P1-T07
+    title: Character parameter sheet & no face rig
+    min_tests: 5
+    manual_file: manual/C1-2_G2_character.yaml
+  - id: P1-T08
+    title: Camera preset library versioned
+    min_tests: 1
+  - id: P1-T10
+    title: Render pruning rule
+    min_tests: 1
+  - id: P1-T11
+    title: Look-dev & visual contract
+    min_tests: 4
+    manual_file: manual/C1-3_visual_contract.yaml
+  - id: P1-T12
+    title: Static HTML contact sheet offline
+    min_tests: 1
+  - id: P1-T13
+    title: Revision isolation demo
+    min_tests: 0
+    manual_file: manual/C1-5_revision_demo.yaml
+  - id: P1-T15
+    title: QA catalogue & advisory isolation
+    min_tests: 3
+  - id: P1-T16
+    title: Level B tolerance policy & golden freeze
+    min_tests: 3
+  - id: P1-T17
+    title: Attribution file shipped
+    min_tests: 1
+  - id: P1-T19
+    title: Phase 1 report & decision log
+    min_tests: 2

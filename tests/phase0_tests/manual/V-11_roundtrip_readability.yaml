@@ -1,0 +1,6 @@
+item: V-11_roundtrip_readability
+approved: false
+by: ""
+date: ""
+evidence: tests/phase0_tests/reports/roundtrip_sample_p0.html
+notes: "Awaiting owner confirmation that the round-trip report reflects sample_p0 faithfully."

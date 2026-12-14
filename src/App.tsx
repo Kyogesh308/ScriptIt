@@ -50,6 +50,13 @@ import {
   SettingsWorkspace,
 } from "./workspaces/ReadinessSearchExports";
 import {
+  CharacterG2Workspace,
+  EnvironmentG3Workspace,
+  LookDevWorkspace,
+  RenderJobsWorkspace,
+  StoryboardG4Workspace,
+} from "./workspaces/Phase1Workspaces";
+import {
   ContinuityWorkspace,
   StoryBibleWorkspace,
   StoryWorkspace,
@@ -687,6 +694,24 @@ export function App() {
               }}
             />
           )}
+
+          {tab === "Env & Anchors (G3)" && (
+            <EnvironmentG3Workspace project={project} onUpdateProject={updateProject} />
+          )}
+
+          {tab === "Character (G2)" && (
+            <CharacterG2Workspace project={project} onUpdateProject={updateProject} />
+          )}
+
+          {tab === "Storyboard (G4)" && (
+            <StoryboardG4Workspace project={project} onUpdateProject={updateProject} />
+          )}
+
+          {tab === "Look-Dev" && (
+            <LookDevWorkspace project={project} onUpdateProject={updateProject} />
+          )}
+
+          {tab === "Render Jobs" && <RenderJobsWorkspace project={project} />}
 
           {tab === "Exports" && (
             <ExportsWorkspace

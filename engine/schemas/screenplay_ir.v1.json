@@ -1,0 +1,852 @@
+{
+  "$defs": {
+    "ActionIR": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "shot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shot Id"
+        },
+        "span": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "scene_id",
+        "span"
+      ],
+      "title": "ActionIR",
+      "type": "object"
+    },
+    "AnchorDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "exclusive": {
+          "default": false,
+          "title": "Exclusive",
+          "type": "boolean"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "AnchorDecl",
+      "type": "object"
+    },
+    "AttireIR": {
+      "additionalProperties": false,
+      "properties": {
+        "character_id": {
+          "title": "Character Id",
+          "type": "string"
+        },
+        "description": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "character_id",
+        "description"
+      ],
+      "title": "AttireIR",
+      "type": "object"
+    },
+    "CameraIR": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "framing_note": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "lens_mm": {
+          "$ref": "#/$defs/Prov_int_"
+        },
+        "movement": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "size": {
+          "$ref": "#/$defs/Prov_str_"
+        }
+      },
+      "required": [
+        "size",
+        "angle",
+        "movement",
+        "lens_mm",
+        "framing_note"
+      ],
+      "title": "CameraIR",
+      "type": "object"
+    },
+    "CharacterIR": {
+      "additionalProperties": false,
+      "properties": {
+        "appearance": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "attire_default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attire Default"
+        },
+        "cues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cues",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "voice_note": {
+          "$ref": "#/$defs/Prov_str_"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "appearance",
+        "voice_note"
+      ],
+      "title": "CharacterIR",
+      "type": "object"
+    },
+    "DialogueIR": {
+      "additionalProperties": false,
+      "properties": {
+        "delivery": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delivery"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "shot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shot Id"
+        },
+        "span": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "speaker": {
+          "title": "Speaker",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "speaker",
+        "text",
+        "scene_id",
+        "span"
+      ],
+      "title": "DialogueIR",
+      "type": "object"
+    },
+    "IRFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Id"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "IRFinding",
+      "type": "object"
+    },
+    "LocationIR": {
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "items": {
+            "$ref": "#/$defs/AnchorDecl"
+          },
+          "title": "Anchors",
+          "type": "array"
+        },
+        "description": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "int_ext": {
+          "default": "",
+          "title": "Int Ext",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/Prov_str_"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "title": "LocationIR",
+      "type": "object"
+    },
+    "ObjectIR": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "default": "prop",
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "name": {
+          "$ref": "#/$defs/Prov_str_"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "title": "ObjectIR",
+      "type": "object"
+    },
+    "Prov_int_": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "default_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Id"
+        },
+        "default_table_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Table Version"
+        },
+        "prov": {
+          "enum": [
+            "DIRECTOR",
+            "DERIVED",
+            "DEFAULT",
+            "UNRESOLVED",
+            "PROPOSAL"
+          ],
+          "title": "Prov",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        },
+        "src": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "prov"
+      ],
+      "title": "Prov[int]",
+      "type": "object"
+    },
+    "Prov_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "default_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Id"
+        },
+        "default_table_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Table Version"
+        },
+        "prov": {
+          "enum": [
+            "DIRECTOR",
+            "DERIVED",
+            "DEFAULT",
+            "UNRESOLVED",
+            "PROPOSAL"
+          ],
+          "title": "Prov",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        },
+        "src": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "prov"
+      ],
+      "title": "Prov[str]",
+      "type": "object"
+    },
+    "RelationIR": {
+      "additionalProperties": false,
+      "properties": {
+        "frame": {
+          "title": "Frame",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "string"
+        },
+        "relation": {
+          "title": "Relation",
+          "type": "string"
+        },
+        "src": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "relation",
+        "object",
+        "frame"
+      ],
+      "title": "RelationIR",
+      "type": "object"
+    },
+    "SceneIR": {
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "status": {
+          "default": "draft",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "heading"
+      ],
+      "title": "SceneIR",
+      "type": "object"
+    },
+    "ShotAuthoredIR": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "$ref": "#/$defs/CameraIR"
+        },
+        "duration_ms": {
+          "$ref": "#/$defs/Prov_int_"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "lighting": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "location_id": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "named_anchors": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Named Anchors",
+          "type": "object"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/RelationIR"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "src": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "storyboard": {
+          "$ref": "#/$defs/Prov_str_"
+        },
+        "transition_out": {
+          "$ref": "#/$defs/Prov_str_"
+        }
+      },
+      "required": [
+        "id",
+        "scene_id",
+        "location_id",
+        "storyboard",
+        "camera",
+        "lighting",
+        "duration_ms",
+        "transition_out",
+        "src"
+      ],
+      "title": "ShotAuthoredIR",
+      "type": "object"
+    },
+    "SourceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_length": {
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "byte_length"
+      ],
+      "title": "SourceInfo",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "col": {
+          "title": "Col",
+          "type": "integer"
+        },
+        "end_byte": {
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "start_byte": {
+          "title": "Start Byte",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "start_byte",
+        "end_byte",
+        "line",
+        "col"
+      ],
+      "title": "SourceSpan",
+      "type": "object"
+    },
+    "UnassignedElementIR": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "scene_id",
+        "span"
+      ],
+      "title": "UnassignedElementIR",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/ActionIR"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "attires": {
+      "items": {
+        "$ref": "#/$defs/AttireIR"
+      },
+      "title": "Attires",
+      "type": "array"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/CharacterIR"
+      },
+      "title": "Characters",
+      "type": "array"
+    },
+    "dialogue": {
+      "items": {
+        "$ref": "#/$defs/DialogueIR"
+      },
+      "title": "Dialogue",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/IRFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "locations": {
+      "items": {
+        "$ref": "#/$defs/LocationIR"
+      },
+      "title": "Locations",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/ObjectIR"
+      },
+      "title": "Objects",
+      "type": "array"
+    },
+    "project_title": {
+      "default": "Untitled",
+      "title": "Project Title",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/SceneIR"
+      },
+      "title": "Scenes",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "screenplay_ir.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/ShotAuthoredIR"
+      },
+      "title": "Shots",
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceInfo"
+    },
+    "unassigned_elements": {
+      "items": {
+        "$ref": "#/$defs/UnassignedElementIR"
+      },
+      "title": "Unassigned Elements",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source"
+  ],
+  "title": "ScreenplayIR",
+  "type": "object"
+}
