@@ -16,6 +16,15 @@ export type WorkspaceTab =
   | "Storyboard (G4)"
   | "Look-Dev"
   | "Render Jobs"
+  | "Voice (G5)"
+  | "Performance (G6)"
+  | "Compare (X-02)"
+  | "Delivery Mapping"
+  | "Blocking & Actions"
+  | "Motion Library"
+  | "Path Preview"
+  | "Scene Review (G7)"
+  | "Impact Viewer"
   | "Exports"
   | "Settings";
 

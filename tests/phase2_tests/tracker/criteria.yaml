@@ -1,0 +1,171 @@
+criteria:
+  - id: P2-V-01
+    title: Dialogue fidelity end to end
+    repo: engine
+    kind: auto
+    min_tests: 1
+    blocking_gate: true
+  - id: P2-V-02
+    title: Determinism (Level A) of mapping steps
+    repo: engine
+    kind: auto
+    min_tests: 1
+    blocking_gate: true
+  - id: P2-V-03
+    title: Time and weight representation
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-04
+    title: Viseme contract validity
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-05
+    title: ARPAbet coverage
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-07
+    title: Silence handling
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-09
+    title: Bilabial closure and visibility constraints
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-11
+    title: Alignment correctness
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-12
+    title: Audio quality measurements
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-13
+    title: Voice approval and Level C
+    repo: engine
+    kind: auto
+    min_tests: 1
+    blocking_gate: true
+  - id: P2-V-15
+    title: Pronunciation control
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-16
+    title: Expression policy
+    repo: engine
+    kind: auto
+    min_tests: 1
+    blocking_gate: true
+  - id: P2-V-18
+    title: Timing rules
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-20
+    title: Scene build with face and audio (Command API v2)
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-V-24
+    title: No LLM/network in audio, alignment, animation path
+    repo: engine
+    kind: auto
+    min_tests: 1
+    blocking_gate: true
+  - id: P2-V-26
+    title: UI completeness (Phase 2 workspaces)
+    repo: app
+    kind: auto
+    min_tests: 4
+  - id: P2-S01
+    title: PDF import fidelity
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S02
+    title: Dialogue completeness
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S03
+    title: Dialogue byte identity
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S04
+    title: Stable IDs across re-import
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S05
+    title: Every line accounted for
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S06
+    title: Voice licence gating on real data
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S07
+    title: Audio quality on real lines
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S08
+    title: Pronunciation findings
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S09
+    title: Alignment over whole screenplay
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S10
+    title: Phone to viseme coverage
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S11
+    title: Lip-sync invariants on every line
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S12
+    title: Determinism over real screenplay
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S13
+    title: Timing resolution report
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S14
+    title: Expression policy on real parentheticals
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S15
+    title: Scene build and digest on real shots
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S16
+    title: Talking-shot previews with audio
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P2-S18
+    title: Element-type purity (dialogue only)
+    repo: engine
+    kind: auto
+    min_tests: 1

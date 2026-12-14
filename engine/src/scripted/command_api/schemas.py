@@ -95,6 +95,80 @@ class SceneSaveArgs(StrictCmdModel):
     path: str  # project-relative only; validated for no '..' or absolute prefix
 
 
+# Command API v2 (Phase 2 additive commands)
+class AudioAttachArgs(StrictCmdModel):
+    shot_id: str
+    line_id: str
+    audio_asset_id: str
+    start_ms: int = Field(ge=0)
+
+
+class FaceApplyVisemeTrackArgs(StrictCmdModel):
+    entity_id: str
+    track_hash: str
+    fps_num: int = Field(default=24, ge=1)
+
+
+class FaceApplyExpressionTrackArgs(StrictCmdModel):
+    entity_id: str
+    track_hash: str
+
+
+class FaceSetRestArgs(StrictCmdModel):
+    entity_id: str
+
+
+class RigVerifyArgs(StrictCmdModel):
+    entity_id: str
+    rig_version: str
+
+
+# Command API v3 (Phase 3 additive commands)
+class MotionPlayClipArgs(StrictCmdModel):
+    entity_id: str
+    clip_id: str
+    start_ms: int = Field(ge=0)
+    speed_ppm: int = Field(default=1_000_000, ge=500_000, le=1_500_000)
+
+
+class MotionWalkPathArgs(StrictCmdModel):
+    entity_id: str
+    path_hash: str
+    start_ms: int = Field(ge=0)
+
+
+class InteractSitStandArgs(StrictCmdModel):
+    entity_id: str
+    anchor_id: str
+    start_ms: int = Field(ge=0)
+
+
+class InteractPropArgs(StrictCmdModel):
+    entity_id: str
+    prop_id: str
+    socket: str
+    target_id: str
+    start_ms: int = Field(ge=0)
+
+
+class InteractDoorArgs(StrictCmdModel):
+    entity_id: str
+    door_id: str
+    state: Literal["open", "close"]
+    start_ms: int = Field(ge=0)
+
+
+class CameraMoveArgs(StrictCmdModel):
+    shot_id: str
+    preset: Literal["static", "pan", "tilt", "dolly", "track", "orbit"]
+    start_ms: int = Field(ge=0)
+    duration_ms: int = Field(ge=1)
+
+
+class TimelineVerifyArgs(StrictCmdModel):
+    shot_id: str
+
+
 CommandArgs = (
     SceneCreateArgs
     | EnvLoadArgs
@@ -109,6 +183,18 @@ CommandArgs = (
     | RenderConfigureArgs
     | SceneDigestArgs
     | SceneSaveArgs
+    | AudioAttachArgs
+    | FaceApplyVisemeTrackArgs
+    | FaceApplyExpressionTrackArgs
+    | FaceSetRestArgs
+    | RigVerifyArgs
+    | MotionPlayClipArgs
+    | MotionWalkPathArgs
+    | InteractSitStandArgs
+    | InteractPropArgs
+    | InteractDoorArgs
+    | CameraMoveArgs
+    | TimelineVerifyArgs
 )
 
 COMMAND_MODELS: dict[str, type[StrictCmdModel]] = {
@@ -125,6 +211,20 @@ COMMAND_MODELS: dict[str, type[StrictCmdModel]] = {
     "render.configure": RenderConfigureArgs,
     "scene.digest": SceneDigestArgs,
     "scene.save": SceneSaveArgs,
+    "audio.attach": AudioAttachArgs,
+    "face.apply_viseme_track": FaceApplyVisemeTrackArgs,
+    "face.apply_expression_track": FaceApplyExpressionTrackArgs,
+    "face.set_rest": FaceSetRestArgs,
+    "rig.verify": RigVerifyArgs,
+    "motion.play_clip": MotionPlayClipArgs,
+    "motion.walk_path": MotionWalkPathArgs,
+    "interact.sit": InteractSitStandArgs,
+    "interact.stand": InteractSitStandArgs,
+    "interact.pick_up": InteractPropArgs,
+    "interact.put_down": InteractPropArgs,
+    "interact.door": InteractDoorArgs,
+    "camera.move": CameraMoveArgs,
+    "timeline.verify": TimelineVerifyArgs,
 }
 
 COMMAND_ERROR_CODES: dict[str, str] = {

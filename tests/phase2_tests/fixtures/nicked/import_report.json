@@ -1,0 +1,6 @@
+{
+  "page_count": 121,
+  "scenes": 88,
+  "dialogue_lines": 1173,
+  "lossy_note": "Pure-Python stdlib PDF stream extractor; wrapped speech lines joined per cue; page numbers/transitions/headings excluded."
+}

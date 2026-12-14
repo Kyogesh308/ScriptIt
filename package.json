@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "phase0:gate": "cd engine && uv run --no-sync python ../tests/phase0_tests/gate_runner.py",
-    "phase1:gate": "cd engine && uv run --no-sync python ../tests/phase1_tests/gate_runner.py"
+    "phase1:gate": "cd engine && uv run --no-sync python ../tests/phase1_tests/gate_runner.py",
+    "phase2:gate": "cd engine && uv run --no-sync python ../tests/phase2_tests/gate_runner.py",
+    "phase3:gate": "cd engine && uv run --no-sync python ../tests/phase3_tests/gate_runner.py"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",

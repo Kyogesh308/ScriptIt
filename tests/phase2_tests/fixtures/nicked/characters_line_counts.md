@@ -1,0 +1,486 @@
+# Per-Speaker Line Counts
+
+| Speaker | Dialogue Lines |
+|---|---|
+| NICK | 164 |
+| VICTOR | 94 |
+| DIRECTOR | 62 |
+| DAVID | 52 |
+| GEORGE | 36 |
+| NIGHT | 31 |
+| PAUL | 22 |
+| RAND | 15 |
+| DAD | 15 |
+| PRODUCER | 10 |
+| MORNING | 9 |
+| JUDGE | 9 |
+| SAME MOMENT | 8 |
+| ANDREW | 8 |
+| MAX | 8 |
+| MOMENTS LATER | 7 |
+| LEANS | 7 |
+| LEO | 7 |
+| CONTINUOUS | 7 |
+| THOMAS | 7 |
+| MAN | 6 |
+| O.S | 6 |
+| SAME NIGHT | 6 |
+| STUMBLES | 6 |
+| POLICE OFFICER | 6 |
+| BRAVO | 6 |
+| STEPS | 6 |
+| STAFF | 5 |
+| WALKS | 5 |
+| FATHER | 5 |
+| SITS | 5 |
+| GEROGE | 5 |
+| WATCHES | 5 |
+| V.O | 4 |
+| CARL | 4 |
+| PUNCHES | 4 |
+| ADDICT | 4 |
+| POLICEMAN | 4 |
+| SAME TIME | 4 |
+| SAME DAY | 3 |
+| EVENING | 3 |
+| JOURNALIST | 3 |
+| SMILE | 3 |
+| ANGER | 3 |
+| FREEZES | 3 |
+| LOOKS | 3 |
+| SMILES | 3 |
+| DAY | 3 |
+| THIEF | 3 |
+| FALLS | 3 |
+| SOCIETY | 3 |
+| SLAMS | 3 |
+| YEAR | 2 |
+| SAME MORNING | 2 |
+| WISEMAN | 2 |
+| TAKES | 2 |
+| LEAPS | 2 |
+| MANAGER | 2 |
+| EDIN | 2 |
+| WALKING | 2 |
+| BRUISED | 2 |
+| SMILED | 2 |
+| SIGNALS | 2 |
+| ASKS | 2 |
+| BLOOD | 2 |
+| CUT TO BLACK | 2 |
+| SCREAMS | 2 |
+| REALIZES | 2 |
+| MR. SINGH | 2 |
+| LIFTS | 2 |
+| SHOVES | 2 |
+| HANDCUFFED | 2 |
+| SHIFTS | 2 |
+| SLAP | 2 |
+| SCANS | 2 |
+| PAUSES | 2 |
+| STARTS | 2 |
+| ALLY | 2 |
+| HESITATES | 2 |
+| PUSHES | 2 |
+| INMATE | 2 |
+| STANDS | 2 |
+| K YOGESH | 1 |
+| A PITCH | 1 |
+| OLD | 1 |
+| GOES | 1 |
+| DR. ETHAN | 1 |
+| SUNSET | 1 |
+| MORINING | 1 |
+| REVEALS | 1 |
+| IMPECCABLE BLACK SUIT | 1 |
+| TAILORED | 1 |
+| CLICKING | 1 |
+| VICTORY | 1 |
+| OPP MEMBER | 1 |
+| CANNES FILM AWARDS | 1 |
+| EO | 1 |
+| CAMERA | 1 |
+| APPLAUSE | 1 |
+| CHEERS | 1 |
+| VICTOR STERLING | 1 |
+| EXPLODES | 1 |
+| AUDIENCE | 1 |
+| ANTI | 1 |
+| CLIMBS | 1 |
+| SIGNING | 1 |
+| SLIGHTLY DEFLATED | 1 |
+| SPEEDING | 1 |
+| EMPTY STREETS | 1 |
+| CUTS | 1 |
+| ACCELERATES | 1 |
+| VEERS | 1 |
+| MISSES | 1 |
+| CRASHING | 1 |
+| HITS | 1 |
+| COLLIDES | 1 |
+| GROANS | 1 |
+| SWOLLEN | 1 |
+| SMASHED | 1 |
+| CIGAR | 1 |
+| GLOWING SIGN | 1 |
+| SUPPORTS | 1 |
+| EMERGENCY ROOM | 1 |
+| LAID | 1 |
+| VAGUE | 1 |
+| VICTOR WAKES | 1 |
+| BANDAGED | 1 |
+| WINCING | 1 |
+| BETRAY MYSELF BY WAITING FOR | 1 |
+| CONTINOUS | 1 |
+| BATMAN | 1 |
+| APPEARS | 1 |
+| DRAMATIC | 1 |
+| TOY | 1 |
+| STRIKES | 1 |
+| FLINGS | 1 |
+| LAUGHTER | 1 |
+| YOUR | 1 |
+| TO PRESENT | 1 |
+| NOSTALGIA | 1 |
+| BRINGS | 1 |
+| MOVEMENTS | 1 |
+| ENTRANCE | 1 |
+| GAIT | 1 |
+| LIMPING | 1 |
+| SINGLE WINDOW | 1 |
+| SITTING | 1 |
+| COLLEAGUE | 1 |
+| HIDE | 1 |
+| IRECTOR | 1 |
+| SEEING | 1 |
+| FASCINATED | 1 |
+| BOXING PHOTO FRAME | 1 |
+| SECOND WINDOW | 1 |
+| AFTER SOME MOMENT | 1 |
+| OLD GIRL | 1 |
+| JUMPING | 1 |
+| PULLING | 1 |
+| RESPONDS | 1 |
+| STRETCHER | 1 |
+| HOSPITAL | 1 |
+| PATIENCE BROKE | 1 |
+| FRUSTRATED | 1 |
+| IRRITATED | 1 |
+| GROUNDED | 1 |
+| ENTERED | 1 |
+| PACKING | 1 |
+| STARTED PLAYING | 1 |
+| LEANED | 1 |
+| LISTENING | 1 |
+| SHOOK | 1 |
+| UNWILLING | 1 |
+| FROZE | 1 |
+| SETTLED | 1 |
+| TENSED | 1 |
+| CREEPING IN | 1 |
+| BURNED | 1 |
+| GRABBED | 1 |
+| SEEKING VALIDATION | 1 |
+| NARRATING | 1 |
+| DARKENED | 1 |
+| INTENSIFIED | 1 |
+| SYNCED | 1 |
+| FINISHED | 1 |
+| MUSICIAN | 1 |
+| ING | 1 |
+| GATHERS HIS BOXING SKILLS | 1 |
+| BLANK STARES | 1 |
+| TALKS | 1 |
+| PAIN | 1 |
+| HAUNT THE THIEF | 1 |
+| TURNS | 1 |
+| CTOR | 1 |
+| HUGS | 1 |
+| PLAY | 1 |
+| NEXT NIGHT | 1 |
+| IMPATIENTLY | 1 |
+| CONFIDENCE | 1 |
+| CLEARS | 1 |
+| TIME LAPSE | 1 |
+| SLIDES | 1 |
+| THE DESK | 1 |
+| EXAMINING A YOUNG MAN | 1 |
+| DARKEN | 1 |
+| SMIRK FADES | 1 |
+| STRAIGHTENS | 1 |
+| VICTOR EXITS | 1 |
+| FADE TO BLACK | 1 |
+| DRESSED GUESTS | 1 |
+| CLINKING GLASSES | 1 |
+| GLASS OF WHISKEY | 1 |
+| RESERVED | 1 |
+| RECORDS | 1 |
+| ADJUSTS | 1 |
+| JOINED | 1 |
+| HARDENS SLIGHTLY. A TENSE BEAT | 1 |
+| FISTS CLENCH | 1 |
+| SILENCING | 1 |
+| TENSES | 1 |
+| FALLS SILENT FOR A BEAT | 1 |
+| MORE DANGEROUS | 1 |
+| ENOUGH | 1 |
+| PHOTO FRAME | 1 |
+| WE ZOOM OUT | 1 |
+| EXHALES SHARPLY | 1 |
+| GUITARS PLAY | 1 |
+| HOUSE | 1 |
+| BUY LIVESTREAM TICKETS | 1 |
+| NEW | 1 |
+| ANCHOR | 1 |
+| GLOMMED | 1 |
+| SCALE THE INTENSITY ON HIS FACE | 1 |
+| NTERCUT TO | 1 |
+| BUSY | 1 |
+| ACTION SCENE | 1 |
+| STANDS BY | 1 |
+| FINAL INSTRUCTIONS | 1 |
+| CRACKLES | 1 |
+| UNIFORMED POLICE | 1 |
+| CREATE | 1 |
+| BACKGROUND | 1 |
+| CONFUSED | 1 |
+| SWEATING | 1 |
+| DISTORTED | 1 |
+| COLDNESS | 1 |
+| REAL | 1 |
+| IMMENSE PAIN AND SHOCK | 1 |
+| SCREAMS GO SOFTER | 1 |
+| THE AX | 1 |
+| ROAR OF POLICE SIREN | 1 |
+| STARTS RUNNING | 1 |
+| UNCONSCIOUS | 1 |
+| DOUBTFULLY | 1 |
+| JUMPS OFF | 1 |
+| REALIZING | 1 |
+| HELPLESSNESS AND ANGER | 1 |
+| BLEEDING HAND | 1 |
+| NEXT MOMENT | 1 |
+| PATROLLING CHASING | 1 |
+| ADRENALINE RUSH | 1 |
+| RAIN | 1 |
+| WINDS | 1 |
+| WATCHING | 1 |
+| BEHIND | 1 |
+| PASS | 1 |
+| ADRENALINE | 1 |
+| PATTING | 1 |
+| SCREAM | 1 |
+| HOLDS | 1 |
+| REMEMBERS | 1 |
+| LENDS | 1 |
+| SENDS | 1 |
+| AMBULANCE | 1 |
+| DRIVES | 1 |
+| START | 1 |
+| PAC | 1 |
+| RESIDENT | 1 |
+| SHUTS | 1 |
+| THROWS FEW NAILS | 1 |
+| KICKS THE ACCELERATOR DOWN | 1 |
+| PACES NERVOUSLY | 1 |
+| TWO CUPS OF COFFEE | 1 |
+| ICTOR | 1 |
+| SHARPENS | 1 |
+| BEN 10 THEME SONG | 1 |
+| OF HIS LIFELESS FATHER | 1 |
+| NICK'S | 1 |
+| MOTIONLESS | 1 |
+| SHAKING | 1 |
+| EMPATHY | 1 |
+| CUTTING | 1 |
+| THREE MEN | 1 |
+| GUITARS ROLL IN | 1 |
+| WILD PARTY | 1 |
+| BROWN LEATHER CASE | 1 |
+| BLACK OBSIDIAN BLADES | 1 |
+| SHIMMERING | 1 |
+| HARDENS | 1 |
+| FRUSTRATION | 1 |
+| CLENCHES | 1 |
+| WEARING AN OXYGEN MASK | 1 |
+| INTERRUPTS | 1 |
+| SPEED | 1 |
+| SURROUNDED | 1 |
+| SHOVED | 1 |
+| NODDING | 1 |
+| GRITS | 1 |
+| FINGERS TWITCH | 1 |
+| HIS SKULL INTO THE BARS | 1 |
+| LAW HAS CUFFED HIS HANDS | 1 |
+| OPPOSING LAWYER | 1 |
+| GRINDS HIS TEETH | 1 |
+| SATISFIED | 1 |
+| CUFFS NICK HIMSELF | 1 |
+| GLANCES | 1 |
+| BLUE | 1 |
+| HALLWAY | 1 |
+| DEEP SHADES OF BLUE | 1 |
+| CR | 1 |
+| DISAPPEARS | 1 |
+| REMOVES | 1 |
+| RAGE | 1 |
+| HIS SHIRT | 1 |
+| REMEMBER | 1 |
+| SHOULDER | 1 |
+| UNBUCKLING HIS WATCH | 1 |
+| HIS ANKLE TWISTED | 1 |
+| UNCLIPPING OF HIS GUN | 1 |
+| STRONGER | 1 |
+| NO BADGE. NO DUTY | 1 |
+| NO LONGER | 1 |
+| BROTHER | 1 |
+| PRISONER UNIFORM | 1 |
+| AN UNSETTLING | 1 |
+| STAGGERS | 1 |
+| SENIOR OFFICER | 1 |
+| DRAGS | 1 |
+| PAIN OVERTAKES | 1 |
+| ADDRESSES | 1 |
+| WEARS | 1 |
+| GRAB HIM BY THE ARMS | 1 |
+| AUDIBLE | 1 |
+| SELF | 1 |
+| NO ANSWER | 1 |
+| DESPERATE | 1 |
+| PREDATOR | 1 |
+| DARTING | 1 |
+| FINDS THEM | 1 |
+| FLASH | 1 |
+| FLASH AGAIN | 1 |
+| HEARTBEAT SLOWS | 1 |
+| SHOVE | 1 |
+| WIPES | 1 |
+| SPLASHES | 1 |
+| FELLOW INMATE | 1 |
+| BLINKS | 1 |
+| BEGIN | 1 |
+| RAT | 1 |
+| RHYTHMIC CRUSHING SOUND | 1 |
+| SOUND | 1 |
+| NEIGHBORING INMATE | 1 |
+| END MONTAGE | 1 |
+| DAY 4 | 1 |
+| RAVO | 1 |
+| SHUSHES | 1 |
+| UNDERSTANDING | 1 |
+| SHOUTS | 1 |
+| STANDS STILL | 1 |
+| STRETCH | 1 |
+| FINISHING | 1 |
+| HEAD COUNT | 1 |
+| SLOUCHED AND RESTLESS | 1 |
+| YANKS | 1 |
+| EYES REDDENED | 1 |
+| TWISTS | 1 |
+| FLINCHES | 1 |
+| REVEALING | 1 |
+| BLACK BRUISE ON HIS CHEST | 1 |
+| FLICKER | 1 |
+| LICKS | 1 |
+| UNCOMFORTABLY | 1 |
+| SCANNING | 1 |
+| SLIPS | 1 |
+| SPEAK | 1 |
+| CALMLY | 1 |
+| SLIGHTLY | 1 |
+| BLINDING | 1 |
+| CATCHES | 1 |
+| EXHALES | 1 |
+| FLICKS | 1 |
+| CODED LANGUAGE | 1 |
+| FLICK | 1 |
+| NODS | 1 |
+| TENSES UP | 1 |
+| SPRINT | 1 |
+| STOPS | 1 |
+| LOWERING HIS VOICE | 1 |
+| UNREADABLE | 1 |
+| SAME EVENING | 1 |
+| WANDERING | 1 |
+| THUMBS UP | 1 |
+| LUNCHTIME | 1 |
+| SHOVING | 1 |
+| INTERFERE | 1 |
+| SLAPS | 1 |
+| STORE ROOM | 1 |
+| A B | 1 |
+| COUNTRYSIDE HOUSE | 1 |
+| WALK | 1 |
+| JUMPS | 1 |
+| HEAV | 1 |
+| CHAIRS AND BARS | 1 |
+| WIPING HIS NOSE | 1 |
+| DRAW THICK LINES OF ECSTASY | 1 |
+| LINE | 1 |
+| EYEBROWS TWITCH | 1 |
+| GUSHES | 1 |
+| THROAT | 1 |
+| FOLLOWS | 1 |
+| FADE | 1 |
+| SENIOR POLICEMAN | 1 |
+| LATE MORNING | 1 |
+| WAITING | 1 |
+| SLOUCHED | 1 |
+| EMPTY | 1 |
+| NODS FAINTLY | 1 |
+| FLAT | 1 |
+| VACANT | 1 |
+| ABSENT | 1 |
+| BEGIN MONTAGE | 1 |
+| DEFENDS | 1 |
+| MIDWAY THROUGH TRIAL | 1 |
+| HOMAS | 1 |
+| CLOSE | 1 |
+| AT | 1 |
+| JUDGE VERDICT | 1 |
+| GEORGE NODS | 1 |
+| WHEEZING | 1 |
+| OBSIDIAN BLADE | 1 |
+| BREAK | 1 |
+| EARLIER | 1 |
+| ASAP | 1 |
+| LATER THAT NIGHT | 1 |
+| CHOKING | 1 |
+| FORMS | 1 |
+| THROWS | 1 |
+| SPLASH FROM RAND FLY UPWARD | 1 |
+| FLIPS | 1 |
+| REPORTER | 1 |
+| WE | 1 |
+| CAR GAS TANK | 1 |
+| THUNDER STRIKES | 1 |
+| A BURNT HAND | 1 |
+| NEXT DAY | 1 |
+| TIME CUT | 1 |
+| LAUGHING MANIACALLY | 1 |
+| BULLY INMATE | 1 |
+| DISLOCATING | 1 |
+| CRASHES | 1 |
+| LAUGHS | 1 |
+| MUNICIPAL MANAGER | 1 |
+| HALF BRUNT BODIES | 1 |
+| IME CUT | 1 |
+| WHAM | 1 |
+| ROAR | 1 |
+| ANIMAL | 1 |
+| KICKS | 1 |
+| STRETCHES THE CHAIN | 1 |
+| RIPS | 1 |
+| TRRRRRRRRRRRR | 1 |
+| AFTERNOON | 1 |
+| BULLIED | 1 |
+| BURSTS OUT LAUGHING | 1 |
+| FADE TO GREY | 1 |
+| SLOW EYE BLINKING MONTAGE | 1 |
+| AFTER COURT | 1 |
+| LAWN | 1 |
+| KID DAVID | 1 |
+| POST | 1 |
+| INTERVAL | 1 |
+| LAMBORGHINI | 1 |
+| HORIZON | 1 |

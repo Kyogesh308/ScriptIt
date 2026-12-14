@@ -1,0 +1,56 @@
+criteria:
+  - id: P3-V-01
+    title: Kit completeness
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-02
+    title: Path determinism and correctness
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-03
+    title: Foot sliding & speed limits
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-05
+    title: Interaction contact accuracy & penetration
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-10
+    title: Camera moves determinism & clearance
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-11
+    title: Timeline composition
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-12
+    title: Continuity detection (CON-001..007)
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-13
+    title: Revision invalidation exactness
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-15
+    title: Command API v3 schemas
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-23
+    title: No LLM or network in Phase 3 modules
+    repo: engine
+    kind: auto
+    min_tests: 1
+  - id: P3-V-25
+    title: UI completeness (Phase 3 workspaces)
+    repo: app
+    kind: auto
+    min_tests: 3

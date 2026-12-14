@@ -57,6 +57,19 @@ import {
   StoryboardG4Workspace,
 } from "./workspaces/Phase1Workspaces";
 import {
+  CompareX02Workspace,
+  DeliveryMappingWorkspace,
+  PerformanceG6Workspace,
+  VoiceG5Workspace,
+} from "./workspaces/Phase2Workspaces";
+import {
+  BlockingActionsWorkspace,
+  ImpactViewerWorkspace,
+  MotionLibraryWorkspace,
+  PathPreviewWorkspace,
+  SceneReviewG7Workspace,
+} from "./workspaces/Phase3Workspaces";
+import {
   ContinuityWorkspace,
   StoryBibleWorkspace,
   StoryWorkspace,
@@ -712,6 +725,15 @@ export function App() {
           )}
 
           {tab === "Render Jobs" && <RenderJobsWorkspace project={project} />}
+          {tab === "Voice (G5)" && <VoiceG5Workspace project={project} onUpdateProject={updateProject} />}
+          {tab === "Performance (G6)" && <PerformanceG6Workspace project={project} />}
+          {tab === "Compare (X-02)" && <CompareX02Workspace />}
+          {tab === "Delivery Mapping" && <DeliveryMappingWorkspace />}
+          {tab === "Blocking & Actions" && <BlockingActionsWorkspace project={project} />}
+          {tab === "Motion Library" && <MotionLibraryWorkspace />}
+          {tab === "Path Preview" && <PathPreviewWorkspace />}
+          {tab === "Scene Review (G7)" && <SceneReviewG7Workspace />}
+          {tab === "Impact Viewer" && <ImpactViewerWorkspace />}
 
           {tab === "Exports" && (
             <ExportsWorkspace

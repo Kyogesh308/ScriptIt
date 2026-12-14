@@ -1,4 +1,4 @@
-.PHONY: phase0-gate phase1-gate verify
+.PHONY: phase0-gate phase1-gate phase2-gate phase3-gate verify
 
 phase0-gate:
 	cd engine && uv run --no-sync python ../tests/phase0_tests/gate_runner.py

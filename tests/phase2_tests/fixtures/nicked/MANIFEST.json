@@ -1,0 +1,9 @@
+{
+  "command": "uv run --no-sync python ../tests/phase2_tests/derive_nicked_fixtures.py",
+  "source_pdf_sha256": "2c6b4f75b2598eba4f71bdae54d09950d74c95ed9aa704e47403d17676cc9a98",
+  "fountain_sha256": "3bda3ea933a67aa8f8581b849ec9f671ab3810ce3d3f30908be27e82ed9fd268",
+  "page_count": 121,
+  "scenes": 88,
+  "characters": 482,
+  "dialogue_lines": 1173
+}
