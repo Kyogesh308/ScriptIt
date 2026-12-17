@@ -66,9 +66,7 @@ def emit_fountain(bundle: CPIRBundle) -> str:
                 elif el.kind == "action":
                     txt = f"!{el.text}" if el.text.isupper() else el.text
                     out.extend([txt, ""])
-                elif el.kind == "character_cue":
-                    out.append(el.text)
-                elif el.kind == "parenthetical":
+                elif el.kind == "character_cue" or el.kind == "parenthetical":
                     out.append(el.text)
                 elif el.kind == "dialogue":
                     out.extend([el.text, ""])

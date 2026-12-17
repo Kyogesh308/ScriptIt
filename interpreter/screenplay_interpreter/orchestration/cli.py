@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 _ENGINE_SRC = Path(__file__).resolve().parents[3] / "engine" / "src"
 if _ENGINE_SRC.exists() and str(_ENGINE_SRC) not in sys.path:

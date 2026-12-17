@@ -56,7 +56,7 @@ def run_doctor(base_url: str = "http://localhost:11434") -> dict[str, Any]:
     try:
         with urllib.request.urlopen(f"{base_url}/api/tags", timeout=1.5) as resp:
             ollama_ok = resp.status == 200
-    except Exception:
+    except (OSError, ValueError):
         ollama_ok = False
 
     return {
