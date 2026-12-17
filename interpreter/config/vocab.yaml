@@ -1,0 +1,54 @@
+id_patterns:
+  anchor: ^[a-z][a-z0-9_]*$
+  attire: ^ATT_[A-Z0-9_]+$
+  character: ^CHR_[A-Z0-9_]+$
+  location: ^LOC_[A-Z0-9_]+$
+  object: ^OBJ_[A-Z0-9_]+$
+  scene: ^SC\d{3,}$
+  shot: ^SHOT_\d{3,}$
+vocab:
+  CAMERA_ANGLES:
+  - eye_level
+  - high
+  - low
+  - other
+  - top_down
+  CAMERA_MOVEMENTS:
+  - crane
+  - dolly
+  - handheld
+  - orbit
+  - other
+  - pan
+  - static
+  - tilt
+  - tracking
+  - zoom
+  CAMERA_SIZES:
+  - close_up
+  - establishing
+  - extreme_close_up
+  - medium
+  - over_the_shoulder
+  - wide
+  SPATIAL_RELATIONS:
+  - attached_to
+  - behind
+  - between
+  - facing
+  - in_front_of
+  - left_of
+  - near
+  - 'on'
+  - right_of
+  TRANSITIONS_OUT:
+  - cut
+  - dissolve
+  - fade_in
+  - fade_out
+  - match_cut
+  - other
+  - push
+  - slide
+  - wipe
+  - zoom

@@ -1,0 +1,16 @@
+project: nicked
+input: NICKED-refined.pdf
+profile: local_small
+llm:
+  pass1: {provider: ollama, model: "<chosen by tsi bench>", num_ctx: 8192, temperature: 0, seed: 7}
+  pass2: {provider: ollama, model: "<chosen by tsi bench>", num_ctx: 8192, temperature: 0, seed: 7}
+  ollama: {base_url: "http://localhost:11434", keep_alive: "10m"}
+cloud:
+  consent: false
+  anthropic: {model: "<model id>", api_key_env: "ANTHROPIC_API_KEY"}
+  openai_compatible: {base_url: "https://api.openai.com/v1", model: "<model id>", api_key_env: "OPENAI_API_KEY"}
+compile:
+  emit_optional_suggestions: false
+  dormant_after_scenes: 3
+  strict_resume: false
+redaction: {enabled: false}

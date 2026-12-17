@@ -1,0 +1,32 @@
+[project]
+name = "screenplay-interpreter"
+version = "0.1.0"
+description = "Traditional Screenplay Interpreter (TSI) for Scripted/ScriptIt"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7,<3.0",
+  "pyyaml>=6.0",
+  "pdfplumber>=0.11",
+  "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+  "ruff>=0.4",
+]
+
+[project.scripts]
+tsi = "screenplay_interpreter.orchestration.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["screenplay_interpreter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../engine/src"]
